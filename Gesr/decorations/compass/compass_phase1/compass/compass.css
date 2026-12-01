@@ -1,0 +1,896 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --space: #11152f;
+  --space-light: #1c2146;
+  --purple: #8b5cf6;
+  --cyan: #22d3ee;
+  --white: #f8f9ff;
+  --muted: #b9c0df;
+}
+* { box-sizing: border-box; }
+html { min-height: 100%; background: var(--space); }
+body {
+  margin: 0; min-height: 100vh; color: var(--white);
+  font-family: "Cairo", Tahoma, sans-serif;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(108,43,217,.28), transparent 38%),
+    radial-gradient(ellipse at 85% 65%, rgba(6,182,212,.17), transparent 35%),
+    linear-gradient(145deg, #10142d, #191d40 55%, #10162f);
+}
+button, a { font: inherit; }
+a { color: inherit; text-decoration: none; }
+.world-shell { width: min(1240px, 100% - 36px); margin: auto; padding: 22px 0 28px; }
+.topbar { display:flex; align-items:center; justify-content:space-between; gap:18px; }
+.brand { display:flex; align-items:center; gap:10px; }
+.brand-mark { display:grid; place-items:center; width:42px; height:42px; border:1px solid #8b5cf6; border-radius:14px; color:#d9c8ff; background:#8b5cf622; font-size:25px; }
+.brand strong { display:block; font-size:19px; line-height:1.2; }
+.brand small { display:block; color:#9fa9d2; font-size:9px; letter-spacing:2px; direction:ltr; }
+.top-progress { display:flex; flex-direction:column; align-items:center; color:var(--muted); font-size:12px; }
+.top-progress strong { color:#a5f3fc; font-size:13px; }
+.back-link { border:1px solid #ffffff24; border-radius:999px; padding:8px 15px; color:#e4e7ff; font-size:12px; }
+.intro { text-align:center; padding:32px 10px 20px; }
+.eyebrow { color:#67e8f9; font-size:10px; letter-spacing:2px; direction:ltr; }
+.intro h1 { margin:8px 0; font-size:clamp(27px, 5vw, 43px); line-height:1.4; }
+.intro > p:last-child { margin:0; color:var(--muted); font-size:14px; }
+.world-stage {
+  position:relative; overflow:hidden; min-height:500px; border:1px solid #ffffff20;
+  border-radius:28px; background:linear-gradient(180deg,#171b3caa,#11152fdd);
+  box-shadow:0 25px 80px #05081766, inset 0 1px #ffffff12;
+}
+.world-canvas { position:absolute; inset:0; min-height:500px; }
+.world-canvas canvas { display:block; width:100%; height:100%; }
+.loading { position:absolute; inset:0; display:grid; place-items:center; color:#d9d5ff; z-index:2; pointer-events:none; }
+.stage-hint { position:absolute; top:17px; right:18px; z-index:3; color:#d8defd; font-size:11px; background:#10152dbb; border:1px solid #ffffff20; padding:8px 12px; border-radius:999px; }
+.hint-dot { display:inline-block; width:7px; height:7px; margin-left:7px; border-radius:50%; background:var(--cyan); box-shadow:0 0 12px var(--cyan); }
+.island-panel {
+  position:absolute; left:18px; bottom:18px; z-index:4; width:min(310px, calc(100% - 36px));
+  padding:19px; border:1px solid #a78bfa55; border-radius:20px;
+  background:linear-gradient(145deg,#22264deF,#11162eeF); box-shadow:0 15px 45px #0007;
+  opacity:0; transform:translateY(12px); pointer-events:none; transition:.25s ease;
+}
+.island-panel.visible { opacity:1; transform:translateY(0); pointer-events:auto; }
+.panel-close { position:absolute; left:12px; top:9px; border:0; background:transparent; color:#cbd5e1; font-size:25px; cursor:pointer; }
+.panel-kicker { color:#67e8f9; font-size:10px; letter-spacing:1.5px; direction:ltr; display:block; }
+.island-panel h2 { margin:6px 0; font-size:22px; }
+.island-panel p { margin:0 0 12px; color:#c1c8e5; font-size:13px; line-height:1.8; }
+.panel-status { color:#a5f3fc; font-size:11px; margin-bottom:12px; }
+.panel-action { width:100%; border:0; border-radius:12px; padding:11px; color:#11152f; font-weight:800; background:linear-gradient(100deg,#a78bfa,#67e8f9); cursor:pointer; }
+.panel-action:disabled { opacity:.55; cursor:not-allowed; }
+.world-legend { position:absolute; left:18px; top:18px; display:flex; gap:12px; z-index:3; color:#c5cbea; font-size:10px; background:#10152dbb; padding:8px 11px; border-radius:999px; }
+.world-legend i { display:inline-block; width:7px; height:7px; border-radius:50%; margin-left:4px; }
+.legend-open { background:#67e8f9; box-shadow:0 0 8px #67e8f9; }
+.legend-hidden { background:#69708f; }
+.welcome-card { display:flex; align-items:center; gap:14px; margin-top:17px; padding:16px 19px; border:1px solid #ffffff1b; border-radius:20px; background:#ffffff09; }
+.guide-avatar { display:grid; place-items:center; flex:0 0 48px; height:48px; border-radius:16px; background:linear-gradient(145deg,#6c2bd944,#06b6d444); font-size:27px; }
+.guide-name { color:#67e8f9; font-size:10px; letter-spacing:1.5px; direction:ltr; display:block; }
+.welcome-card p { margin:3px 0 0; color:#d8def5; font-size:13px; line-height:1.8; }
+.page-footer { display:flex; justify-content:space-between; gap:10px; padding:19px 3px 0; color:#818bad; font-size:10px; }
+@media (max-width:650px) {
+  .world-shell { width:min(100% - 20px, 1240px); padding-top:13px; }
+  .top-progress { display:none; }
+  .intro { padding:27px 5px 17px; }
+  .intro > p:last-child { font-size:12px; }
+  .world-stage, .world-canvas { min-height:570px; }
+  .world-legend { top:auto; bottom:17px; left:14px; }
+  .island-panel { left:12px; bottom:57px; }
+  .stage-hint { right:12px; top:12px; }
+  .page-footer { flex-direction:column; text-align:center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior:auto !important; transition:none !important; }
+}
+/* =====================================
+   GESR - SKILLS HOLOGRAM
+===================================== */
+
+.skills-hologram {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 20;
+
+    width: min(440px, calc(100% - 30px));
+    max-height: 80%;
+    overflow-y: auto;
+
+    padding: 22px;
+
+    color: #ffffff;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(35, 28, 80, 0.94),
+            rgba(10, 35, 65, 0.94)
+        );
+
+    border: 1px solid rgba(34, 211, 238, 0.65);
+    border-radius: 22px;
+
+    box-shadow:
+        0 0 20px rgba(34, 211, 238, 0.25),
+        0 0 45px rgba(139, 92, 246, 0.25),
+        inset 0 0 25px rgba(34, 211, 238, 0.08);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    animation: hologramAppear 0.5s ease;
+}
+
+.skills-hologram[hidden] {
+    display: none;
+}
+
+.hologram-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #67e8f9;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.hologram-header button {
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.hologram-content {
+    margin-top: 20px;
+}
+
+.hologram-kicker {
+    color: #67e8f9;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.hologram-content h2 {
+    margin: 10px 0;
+    font-size: 23px;
+}
+
+.hologram-content > p:not(.hologram-kicker) {
+    color: #cbd5e1;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.profile-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.profile-summary div {
+    padding: 13px;
+    border: 1px solid rgba(34, 211, 238, 0.25);
+    border-radius: 13px;
+    background: rgba(255,255,255,0.06);
+}
+
+.profile-summary span,
+.profile-summary strong {
+    display: block;
+}
+
+.profile-summary span {
+    color: #a5b4fc;
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.profile-summary strong {
+    color: #67e8f9;
+    font-size: 14px;
+}
+
+.hologram-content h3 {
+    color: #c4b5fd;
+    font-size: 16px;
+    margin: 20px 0 12px;
+}
+
+.skills-list {
+    display: grid;
+    gap: 10px;
+}
+
+@keyframes hologramAppear {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -46%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+@media (max-width: 650px) {
+    .skills-hologram {
+        width: calc(100% - 24px);
+        padding: 17px;
+        max-height: 85%;
+    }
+}
+/* =====================================
+   GESR - PERSONAL SKILL CARDS
+===================================== */
+
+.skill-card {
+    padding: 15px;
+    border: 1px solid rgba(34, 211, 238, 0.3);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.06);
+    transition: 0.3s ease;
+}
+
+.skill-card:hover {
+    border-color: #67e8f9;
+    background: rgba(34, 211, 238, 0.10);
+    transform: translateY(-3px);
+}
+
+.skill-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.skill-card-header h4 {
+    color: #ffffff;
+    font-size: 15px;
+    margin: 0;
+}
+
+.skill-card-header span {
+    color: #67e8f9;
+    font-size: 20px;
+}
+
+.skill-details {
+    display: none;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    color: #cbd5e1;
+    line-height: 1.8;
+    font-size: 13px;
+}
+
+.skill-card.active .skill-details {
+    display: block;
+}
+
+.skill-details a {
+    display: inline-block;
+    margin-top: 8px;
+    color: #67e8f9;
+    text-decoration: underline;
+}
+
+.skill-duration {
+    display: inline-block;
+    margin-top: 8px;
+    color: #c4b5fd;
+    font-size: 12px;
+}
+/* تحسين وضوح أسماء المهارات */
+
+.skill-card-header h4 {
+    color: #67e8f9 !important;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.7;
+    text-shadow: 0 0 10px rgba(34, 211, 238, 0.35);
+}
+
+.skill-card-header span {
+    color: #c4b5fd;
+    font-weight: bold;
+}
+
+.skill-card {
+    background: rgba(12, 20, 55, 0.85);
+    border: 1px solid rgba(103, 232, 249, 0.45);
+}
+
+.skill-card:hover {
+    background: rgba(30, 41, 85, 0.95);
+    box-shadow: 0 0 15px rgba(34, 211, 238, 0.2);
+}
+/* =====================================
+   GESR - FUTURE DESTINATION MAP
+===================================== */
+
+/* نافذة الوجهة المستقبلية */
+.destination-hologram {
+    width: min(850px, calc(100% - 30px));
+    max-height: 88%;
+    border-color: rgba(139, 92, 246, 0.75);
+    background:
+        radial-gradient(circle at 15% 15%, rgba(139,92,246,.18), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(34,211,238,.13), transparent 35%),
+        linear-gradient(145deg, rgba(27,25,68,.97), rgba(8,29,55,.97));
+}
+
+/* إخفاء العناصر المخفية */
+.destination-hologram [hidden] {
+    display: none !important;
+}
+
+/* مساحة الخريطة */
+.career-map {
+    position: relative;
+    padding: 18px 0;
+}
+
+/* المجالات المهنية - الجزر */
+.career-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.career-field-card {
+    position: relative;
+    min-height: 125px;
+    padding: 18px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    color: #fff;
+    background:
+        radial-gradient(circle at top, rgba(139,92,246,.25), transparent 75%),
+        rgba(19,28,65,.85);
+
+    border: 1px solid rgba(167,139,250,.55);
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 15px rgba(139,92,246,.12),
+        inset 0 0 18px rgba(139,92,246,.07);
+
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.career-field-card:hover {
+    transform: translateY(-5px);
+    border-color: #67e8f9;
+    box-shadow:
+        0 0 18px rgba(34,211,238,.3),
+        0 0 35px rgba(139,92,246,.2);
+}
+
+.career-field-icon {
+    font-size: 32px;
+    filter: drop-shadow(0 0 9px rgba(103,232,249,.5));
+}
+
+.career-field-card strong {
+    color: #e9ddff;
+    font-size: 14px;
+}
+
+.career-field-card small {
+    color: #67e8f9;
+    font-size: 11px;
+}
+
+/* الوظائف */
+.career-jobs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.career-job-card {
+    position: relative;
+    padding: 16px;
+    text-align: right;
+    color: white;
+
+    background: rgba(14,39,70,.8);
+    border: 1px solid rgba(34,211,238,.35);
+    border-radius: 16px;
+
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.career-job-card:hover {
+    transform: translateY(-4px);
+    border-color: #67e8f9;
+    background: rgba(21,55,86,.95);
+    box-shadow: 0 0 18px rgba(34,211,238,.18);
+}
+
+.career-job-card strong {
+    display: block;
+    color: #67e8f9;
+    font-size: 14px;
+    direction: ltr;
+    text-align: right;
+}
+
+.career-job-card p {
+    color: #cbd5e1;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 9px 0 0;
+}
+
+/* متطلبات الوظيفة - نقاط الخريطة */
+.career-requirements-map {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.career-requirement {
+    position: relative;
+    padding: 13px 10px;
+
+    color: #e9ddff;
+    background: linear-gradient(135deg, rgba(108,43,217,.24), rgba(6,182,212,.12));
+
+    border: 1px solid rgba(167,139,250,.5);
+    border-radius: 14px;
+
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.career-requirement:hover {
+    color: #fff;
+    border-color: #67e8f9;
+    background: rgba(34,211,238,.16);
+    box-shadow: 0 0 16px rgba(34,211,238,.25);
+    transform: scale(1.03);
+}
+
+/* تفاصيل المتطلب */
+.career-requirement-details {
+    position: relative;
+    margin-top: 22px;
+    padding: 18px;
+
+    background:
+        radial-gradient(circle at top right, rgba(139,92,246,.17), transparent 55%),
+        rgba(10,25,53,.9);
+
+    border: 1px solid rgba(34,211,238,.45);
+    border-radius: 18px;
+
+    box-shadow:
+        0 0 20px rgba(34,211,238,.1),
+        inset 0 0 20px rgba(139,92,246,.06);
+
+    animation: careerDetailsAppear .35s ease;
+}
+
+.career-requirement-details h3 {
+    color: #67e8f9;
+    margin-top: 0;
+}
+
+.career-requirement-details p {
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* الفروع الصغيرة */
+.career-requirement-branch {
+    position: relative;
+    margin-top: 12px;
+    padding: 13px 15px;
+
+    background: rgba(139,92,246,.10);
+    border-right: 3px solid #22d3ee;
+    border-radius: 12px;
+
+    transition: .25s ease;
+}
+
+.career-requirement-branch:hover {
+    background: rgba(34,211,238,.12);
+    transform: translateX(-3px);
+}
+
+.career-requirement-branch h4 {
+    color: #c4b5fd;
+    font-size: 13px;
+    margin: 0 0 5px;
+}
+
+.career-requirement-branch p {
+    margin: 0;
+    font-size: 12px;
+}
+
+@keyframes careerDetailsAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* الموبايل */
+@media (max-width: 600px) {
+    .destination-hologram {
+        width: calc(100% - 20px);
+        max-height: 88%;
+        padding: 15px;
+    }
+
+    .career-fields {
+        gap: 10px;
+    }
+
+    .career-field-card {
+        min-height: 112px;
+        padding: 12px 7px;
+    }
+
+    .career-field-card strong {
+        font-size: 12px;
+    }
+
+    .career-jobs {
+        grid-template-columns: 1fr;
+    }
+
+    .career-requirements-map {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .career-requirement {
+        font-size: 11px;
+        padding: 12px 7px;
+    }
+}
+/* =====================================
+   CAREER WORKPLACES MAP
+===================================== */
+
+.career-workplaces-section {
+    margin-top: 24px;
+    text-align: right;
+}
+
+.career-workplaces-section > p {
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.career-workplaces {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-top: 18px;
+}
+
+.career-workplace-group {
+    padding: 16px;
+    background:
+        linear-gradient(135deg,
+        rgba(139,92,246,.16),
+        rgba(34,211,238,.08));
+
+    border: 1px solid rgba(103,232,249,.35);
+    border-radius: 16px;
+}
+
+.career-workplace-group h4 {
+    color: #67e8f9;
+    font-size: 14px;
+    margin: 0 0 13px;
+}
+
+.career-workplace-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.career-workplace-item {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 13px;
+
+    color: #e9ddff;
+    background: rgba(139,92,246,.16);
+
+    border: 1px solid rgba(167,139,250,.4);
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 600;
+    direction: auto;
+    transition: .25s ease;
+}
+
+.career-workplace-item:hover {
+    color: white;
+    background: rgba(34,211,238,.18);
+    border-color: #67e8f9;
+    transform: translateY(-3px);
+}
+/* =====================================
+   GESR - OPPORTUNITY ROBOT
+   روبوت بوابة الفرص الطائر
+===================================== */
+
+.opportunity-welcome-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(10, 15, 40, 0.72);
+    backdrop-filter: blur(9px);
+}
+
+.opportunity-welcome-card {
+    position: relative;
+    width: min(100%, 520px);
+    padding: 115px 30px 30px;
+    text-align: center;
+    border: 1px solid rgba(103, 232, 249, 0.45);
+    border-radius: 28px;
+    background:
+        radial-gradient(circle at 85% 10%, rgba(6,182,212,.16), transparent 35%),
+        linear-gradient(145deg, #211d4b, #111a38);
+    box-shadow:
+        0 0 35px rgba(103,232,249,.18),
+        0 20px 70px rgba(0,0,0,.4);
+    color: white;
+}
+
+/* مكان الروبوت الجديد */
+.opportunity-robot {
+    position: absolute;
+    top: -115px;
+    right: 25px;
+    width: 125px;
+    height: 145px;
+    z-index: 2;
+    animation: opportunityRobotFloat 3s ease-in-out infinite;
+}
+
+/* الهوائي */
+.opportunity-robot-antenna {
+    position: absolute;
+    top: 0;
+    left: 60px;
+    width: 5px;
+    height: 20px;
+    border-radius: 5px;
+    background: #67e8f9;
+}
+
+.opportunity-robot-antenna::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: -5px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #f9a8d4;
+    box-shadow: 0 0 15px #f9a8d4;
+}
+
+/* رأس الروبوت */
+.opportunity-robot-head {
+    position: absolute;
+    top: 20px;
+    left: 12px;
+    width: 100px;
+    height: 82px;
+    border: 3px solid #b7f3ff;
+    border-radius: 38px 38px 32px 32px;
+    background: linear-gradient(145deg, #ffffff, #c8eaff);
+    box-shadow:
+        0 0 25px rgba(103,232,249,.65),
+        inset 0 -8px 15px rgba(108,43,217,.15);
+}
+
+/* وجه الروبوت */
+.opportunity-robot-face {
+    position: absolute;
+    inset: 17px 12px;
+    border-radius: 25px;
+    background: #172c58;
+}
+
+/* العينان */
+.opportunity-eye {
+    position: absolute;
+    top: 13px;
+    width: 12px;
+    height: 17px;
+    border-radius: 50%;
+    background: #67e8f9;
+    box-shadow: 0 0 10px #67e8f9;
+}
+
+.opportunity-eye:first-child {
+    left: 16px;
+}
+
+.opportunity-eye:nth-child(2) {
+    right: 16px;
+}
+
+/* الخدود */
+.opportunity-cheek {
+    position: absolute;
+    top: 33px;
+    width: 12px;
+    height: 7px;
+    border-radius: 50%;
+    background: #f9a8d4;
+}
+
+.opportunity-cheek.left {
+    left: 7px;
+}
+
+.opportunity-cheek.right {
+    right: 7px;
+}
+
+/* الابتسامة */
+.opportunity-smile {
+    position: absolute;
+    left: 50%;
+    bottom: 7px;
+    width: 17px;
+    height: 8px;
+    transform: translateX(-50%);
+    border-bottom: 2px solid #67e8f9;
+    border-radius: 50%;
+}
+
+/* جسم الروبوت */
+.opportunity-robot-body {
+    position: absolute;
+    bottom: 0;
+    left: 38px;
+    width: 50px;
+    height: 30px;
+    border: 2px solid #b7f3ff;
+    border-radius: 15px 15px 18px 18px;
+    background: linear-gradient(145deg, #ffffff, #b8dfff);
+    box-shadow: 0 0 15px rgba(103,232,249,.45);
+}
+
+.opportunity-heart {
+    position: absolute;
+    top: 4px;
+    left: 17px;
+    color: #a78bfa;
+    font-size: 15px;
+}
+
+/* حركة الطيران */
+@keyframes opportunityRobotFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+    50% {
+        transform: translateY(-13px) rotate(3deg);
+    }
+}
+
+/* عنوان الرسالة */
+.opportunity-welcome-tag {
+    color: #67e8f9;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.opportunity-welcome-card h2 {
+    color: #ffffff;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.opportunity-welcome-card p {
+    color: #dbeafe;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.opportunity-welcome-card strong {
+    color: #67e8f9;
+}
+
+/* زر الوجهة */
+.opportunity-destination-btn {
+    margin-top: 18px;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(100deg, #7c3aed, #06b6d4);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform .25s, box-shadow .25s;
+}
+
+.opportunity-destination-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(6,182,212,.3);
+}
+
+/* زر الإغلاق */
+.opportunity-welcome-close {
+    position: absolute;
+    top: 13px;
+    left: 15px;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 50%;
+    background: rgba(255,255,255,.1);
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+@media (max-width: 500px) {
+    .opportunity-welcome-card {
+        padding: 105px 18px 24px;
+    }
+
+    .opportunity-robot {
+        right: 50%;
+        transform: translateX(50%);
+        animation: opportunityRobotFloatMobile 3s ease-in-out infinite;
+    }
+
+    @keyframes opportunityRobotFloatMobile {
+        0%, 100% {
+            transform: translate(50%, 0);
+        }
+        50% {
+            transform: translate(50%, -13px);
+        }
+    }
+}

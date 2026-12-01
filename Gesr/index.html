@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="جسر منصة تساعد الطلاب على اكتشاف قدراتهم وتطوير مهاراتهم والاستعداد لسوق العمل.">
+    <title>جسر | GESR - من الجامعة إلى المستقبل</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="decorations/decorations.css">
+    <link rel="stylesheet" href="chick.css">
+    <link rel="stylesheet" href="story.css">
+
+    <style>
+        /* Career DNA - new quiz elements */
+        .career-progress {
+            margin: 22px 0;
+        }
+
+        .career-progress-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 9px;
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .career-progress-track {
+            width: 100%;
+            height: 9px;
+            background: #E2E8F0;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .career-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #6C2BD9, #06B6D4);
+            border-radius: 20px;
+            transition: width 0.3s ease;
+        }
+
+        .career-question {
+            margin-bottom: 22px;
+        }
+
+        .career-question h4 {
+            margin-bottom: 14px;
+            line-height: 1.8;
+        }
+
+        .career-question label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 13px 15px;
+            margin: 9px 0;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            cursor: pointer;
+            line-height: 1.7;
+            transition: 0.2s ease;
+        }
+
+        .career-question label:hover {
+            border-color: #A78BFA;
+            background: rgba(167, 139, 250, 0.08);
+        }
+
+        .career-question input {
+            margin-top: 5px;
+            accent-color: #6C2BD9;
+            flex-shrink: 0;
+        }
+
+        .career-result {
+            display: none;
+            margin-top: 25px;
+            padding: 22px;
+            border-radius: 18px;
+            line-height: 1.9;
+            background: rgba(108, 43, 217, 0.07);
+            border: 1px solid rgba(108, 43, 217, 0.2);
+            color: var(--dark);
+        }
+
+        .career-result h3,
+        .career-result h4 {
+            margin: 12px 0 7px;
+        }
+
+        .career-result ul {
+            padding-right: 22px;
+            margin: 8px 0 16px;
+        }
+
+        .career-result .career-result-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            margin: 5px 4px 5px 0;
+            border-radius: 20px;
+            background: rgba(108, 43, 217, 0.12);
+            color: #6C2BD9;
+            font-size: 13px;
+        }
+
+        .career-result .career-result-note {
+            padding: 13px;
+            margin-top: 16px;
+            border-radius: 12px;
+            background: rgba(6, 182, 212, 0.1);
+        }
+
+        body.dark-mode .career-progress-track {
+            background: #303D59;
+        }
+
+        body.dark-mode .career-question label {
+            background: #202B42;
+            border-color: #394762;
+            color: #F1F5F9;
+        }
+
+        body.dark-mode .career-question label:hover {
+            background: #303D59;
+        }
+
+        body.dark-mode .career-question label,
+        body.dark-mode .career-question label span {
+            color: #F1F5F9 !important;
+        }
+
+        body.dark-mode .career-result {
+            background: #151D30;
+            border-color: #394762;
+            color: #F1F5F9;
+        }
+
+        body.dark-mode .career-result h3,
+        body.dark-mode .career-result h4 {
+            color: #F1F5F9;
+        }
+
+        body.dark-mode .career-result .career-result-badge {
+            background: #30305A;
+            color: #D8C8FF;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <a href="#home" class="logo">
+                جسر <span>GESR</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" type="button"
+                aria-label="فتح قائمة التنقل" aria-expanded="false"
+                aria-controls="navLinks">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#about">عن جسر</a></li>
+                <li><a href="#skills">اكتشف نفسك</a></li>
+                <li><a href="#challenges">التحديات</a></li>
+                <li><a href="#opportunities">الفرص</a></li>
+                <li><a href="#journey">رحلتك</a></li>
+                <li>
+    <a href="decorations/compass/compass_phase1/compass/compass.html">
+        بوصلتي 🧭
+    </a>
+</li>
+            </ul>
+
+            <a href="#skills" class="nav-button">ابدأ الآن</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- OLD CHARACTER -->
+        <div class="journey-character" id="journeyCharacter" aria-hidden="true">
+            <div class="character-glow"></div>
+            <div class="character-orbit orbit-one"></div>
+            <div class="character-orbit orbit-two"></div>
+
+            <div class="student-figure">
+                <div class="student-cap">
+                    <div class="cap-top"></div>
+                    <div class="cap-base"></div>
+                    <div class="cap-tassel"></div>
+                </div>
+
+                <div class="student-head">
+                    <div class="student-hair"></div>
+                    <div class="student-face">
+                        <span class="student-eye eye-one"></span>
+                        <span class="student-eye eye-two"></span>
+                        <span class="student-smile"></span>
+                    </div>
+                </div>
+
+                <div class="student-neck"></div>
+
+                <div class="student-body">
+                    <div class="student-shirt">GESR</div>
+                    <div class="student-arm arm-left"></div>
+                    <div class="student-arm arm-right"></div>
+                </div>
+
+                <div class="student-bag"></div>
+                <div class="student-leg leg-left"></div>
+                <div class="student-leg leg-right"></div>
+                <div class="student-shoe shoe-left"></div>
+                <div class="student-shoe shoe-right"></div>
+            </div>
+
+            <div class="character-label">YOUR JOURNEY</div>
+        </div>
+
+        <!-- HERO -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <p class="hero-label">من الجامعة إلى المستقبل</p>
+
+                <h1>
+                    لا تنتظر التخرج...
+                    <span>ابدأ مسارك المهني الآن</span>
+                </h1>
+
+                <p class="hero-description">
+                    اكتشف قدراتك، طوّر مهاراتك، وحوّل أفكارك
+                    إلى إنجازات حقيقية تقرّبك من مستقبلك.
+                </p>
+
+                <a href="#skills" class="main-button">اكتشف رحلتك ←</a>
+            </div>
+
+            <div class="hero-visual">
+                <div class="visual-circle">
+                    <div class="visual-icon">✦</div>
+
+                    <div class="visual-text">
+                        YOUR FUTURE
+                        <br>
+                        STARTS HERE
+                    </div>
+
+                    <div class="visual-small">DISCOVER · CREATE · ACHIEVE</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="about-section">
+            <div class="section-heading">
+                <span>WHY GESR?</span>
+                <h2>لماذا نحتاج إلى جسر؟</h2>
+
+                <p>
+                    لأن الشهادة وحدها لا تكفي لبناء المستقبل.
+                    نساعدك على تحويل ما تتعلمه إلى مهارات وإنجازات.
+                </p>
+            </div>
+
+            <div class="about-cards">
+                <article class="info-card">
+                    <div class="card-icon">🧭</div>
+                    <h3>تشتت المصادر</h3>
+                    <p>نساعدك على الوصول إلى طريق واضح بدلًا من البحث في أماكن كثيرة.</p>
+                </article>
+
+                <article class="info-card">
+                    <div class="card-icon">💡</div>
+                    <h3>فجوة المهارات</h3>
+                    <p>نربط الدراسة بالمهارات التي تحتاجها في الحياة العملية.</p>
+                </article>
+
+                <article class="info-card">
+                    <div class="card-icon">🚀</div>
+                    <h3>الاستعداد للمستقبل</h3>
+                    <p>نساعدك على بناء خبرة عملية قبل الوصول إلى يوم التخرج.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- CAREER DNA -->
+        <section id="skills" class="career-section">
+            <div class="section-heading">
+                <span>DISCOVER YOURSELF</span>
+                <h2>اكتشف بصمتك المهنية</h2>
+
+                <p>
+                    مش مجرد اختبار لاختيار وظيفة!
+                    جاوب عن مواقف وأسئلة تكشف طريقة تفكيرك،
+                    وما الذي يحفزك، ونوع التجارب التي تستمتع بها.
+                </p>
+            </div>
+
+            <div class="quiz-card">
+                <div class="quiz-top">
+                    <span>✦ CAREER DNA</span>
+                    <span>12 سؤالًا لاكتشاف ذاتك</span>
+                </div>
+
+                <h3>خلينا نكتشف طريقة تفكيرك</h3>
+
+                <p class="quiz-description">
+                    مفيش إجابة صح أو غلط. اختار الإجابة الأقرب لتصرفك الحقيقي،
+                    مش الإجابة اللي تعتقد إنها الأفضل.
+                </p>
+
+                <div class="career-progress">
+                    <div class="career-progress-info">
+                        <span id="careerProgressText">أجبت عن 0 من 12 سؤالًا</span>
+                        <span id="careerProgressPercent">0%</span>
+                    </div>
+
+                    <div class="career-progress-track">
+                        <div class="career-progress-fill" id="careerProgressFill"></div>
+                    </div>
+                </div>
+
+                <div class="question career-question">
+                    <h4>01 - تخيّل إنك دخلت مكان فيه مشكلة محدش عارف يحلها. إيه أكتر حاجة هتشدك؟</h4>
+
+                    <label><input type="radio" name="q1" value="analytical"><span>أفهم سبب المشكلة وأحلل تفاصيلها.</span></label>
+                    <label><input type="radio" name="q1" value="creative"><span>أفكر في حل جديد ومختلف محدش جربه.</span></label>
+                    <label><input type="radio" name="q1" value="social"><span>أتكلم مع الناس المتضررة وأفهم احتياجاتهم.</span></label>
+                    <label><input type="radio" name="q1" value="practical"><span>أجرب حلول عملية بإيدي لحد ما أوصل لنتيجة.</span></label>
+                    <label><input type="radio" name="q1" value="tech"><span>أستخدم التكنولوجيا أو أبني أداة تساعد في الحل.</span></label>
+                </div>
+
+                <div class="question career-question">
+                    <h4>02 - إيه الإنجاز اللي ممكن يخليك فخور بنفسك فعلًا؟</h4>
+
+                    <label><input type="radio" name="q2" value="tech"><span>إني أبني برنامج أو نظام بيشتغل بنجاح.</span></label>
+                    <label><input type="radio" name="q2" value="creative"><span>إني أبتكر تصميم أو فكرة مميزة.</span></label>
+                    <label><input type="radio" name="q2" value="social"><span>إني أساعد ناس وأغيّر حياتهم للأفضل.</span></label>
+                    <label><input type="radio" name="q2" value="practical"><span>إني أنفذ مشروع حقيقي من الصفر.</span></label>
+                    <label><input type="radio" name="q2" value="analytical"><span>إني أوصل لاكتشاف أو أفهم موضوعًا كان محيرني.</span></label>
+                </div>
+
+                <div class="question career-question">
+                    <h4>03 - لو عندك وقت مفتوح تتعلم فيه حاجة جديدة، إيه اللي هيحمسك؟</h4>
+
+                    <label><input type="radio" name="q3" value="tech"><span>أفهم التكنولوجيا والأنظمة والبرمجة.</span></label>
+                    <label><input type="radio" name="q3" value="creative"><span>أتعلم التصميم والإبداع وصناعة المحتوى.</span></label>
+                    <label><input type="radio" name="q3" value="social"><span>أفهم الناس وسلوكهم وطرق التواصل معاهم.</span></label>
+                    <label><input type="radio" name="q3" value="analytical"><span>أتعلم البحث وتحليل المعلومات واكتشاف الأنماط.</span></label>
+                    <label><input type="radio" name="q3" value="practical"><span>أتعلم مهارة أقدر أطبقها بإيدي مباشرة.</span></label>
+                </div>
+                <div class="question career-question">
+                    <h4>04 - لو مشروع اشتغلت عليه فشل من أول مرة، غالبًا هتعمل إيه؟</h4>
+
+                    <label><input type="radio" name="q4" value="analytical"><span>أراجع الأخطاء وأعرف السبب بالتفصيل.</span></label>
+                    <label><input type="radio" name="q4" value="practical"><span>أجرب طريقة تانية فورًا وأتعلم من التجربة.</span></label>
+                    <label><input type="radio" name="q4" value="creative"><span>أغيّر الفكرة وأفكر في اتجاه جديد.</span></label>
+                    <label><input type="radio" name="q4" value="social"><span>أطلب رأي حد أثق فيه وأستفيد من خبرته.</span></label>
+                    <label><input type="radio" name="q4" value="tech"><span>أبحث عن أداة أو تقنية تساعدني أتجاوز المشكلة.</span></label>
+                </div>
+
+                <div class="question career-question">
+                    <h4>05 - أي نوع من المشكلات تحب تقضي وقتك في حلها؟</h4>
+
+                    <label><input type="radio" name="q5" value="tech"><span>مشكلات التطبيقات والأنظمة والتكنولوجيا.</span></label>
+                    <label><input type="radio" name="q5" value="social"><span>مشكلات الناس والتعليم والتواصل.</span></label>
+                    <label><input type="radio" name="q5" value="analytical"><span>الألغاز والأرقام والبحث عن الأسباب.</span></label>
+                    <label><input type="radio" name="q5" value="creative"><span>مشكلات تحتاج أفكارًا غير تقليدية.</span></label>
+                    <label><input type="radio" name="q5" value="practical"><span>مشكلات تحتاج إصلاحًا أو تنفيذًا على أرض الواقع.</span></label>
+                </div>
+
+                <div class="question career-question">
+                    <h4>06 - تخيّل إنك ضمن فريق مشروع. أي دور هتحس إنه شبهك؟</h4>
+
+                    <label><input type="radio" name="q6" value="tech"><span>أبني الجزء التقني وأخلي النظام يشتغل.</span></label>
+                    <label><input type="radio" name="q6" value="creative"><span>أقترح شكل المشروع وأفكاره الجديدة.</span></label>
+                    <label><input type="radio" name="q6" value="social"><span>أنظم التواصل وأساعد الفريق يتعاون.</span></label>
+                    <label><input type="radio" name="q6" value="analytical"><span>أدرس الاختيارات وأقارن بينها قبل القرار.</span></label>
+                    <label><input type="radio" name="q6" value="practical"><span>أنفذ المهام وأحوّل الخطة لنتيجة.</span></label>
+                </div>
+
+                <div class="question career-question">
+                    <h4>07 - إيه أكتر حاجة ممكن تخليك تستمر في مشروع صعب؟</h4>
+
+                    <label><input type="radio" name="q7" value="social"><span>إني عارف إن المشروع هيساعد ناس.</span></label>
+                    <label><input type="radio" name="q7" value="creative"><span>إني متحمس أشوف الفكرة الجديدة وهي بتتحقق.</span></label>
+                    <label><input type="radio" name="q7" value="analytical"><span>إني عايز أوصل للإجابة وأفهم التحدي.</span></label>
+                    <label><input type="radio" name="q7" value="practical"><span>إني شايف تقدم ملموس في التنفيذ.</span></label>
+                    <label><input type="radio" name="q7" value="tech"><span>إني عايز أبني حاجة تقنية قوية وناجحة.</span></label>
+                </div>
+
+                <div class="question career-question">
+                    <h4>08 - لو عندك فكرة ممتازة لكن معندكش خبرة كفاية لتنفيذها، هتبدأ منين؟</h4>
+
+                    <label><input type="radio" name="q8" value="tech"><span>أتعلم الأدوات والتقنيات المطلوبة.</span></label>
+                    <label><input type="radio" name="q8" value="social"><span>أدور على أشخاص يساعدوني أو يشاركوني.</span></label>
+                    <label><input type="radio" name="q8" value="analytical"><span>أبحث وأقسم الفكرة لمراحل وأدرسها.</span></label>
+                    <label><input type="radio" name="q8" value="creative"><span>أرسم تصورًا وأطوّر الفكرة بأكثر من شكل.</span></label>
+                    <label><input type="radio" name="q8" value="practical"><span>أبدأ بنموذج بسيط وأتعلم أثناء التنفيذ.</span></label>
+                </div>
+
+                <div class="question career-question">
+                    <h4>09 - أي بيئة عمل تتخيل إنك هتكون مرتاح ومبدع فيها؟</h4>
+
+                    <label><input type="radio" name="q9" value="analytical"><span>مكان هادي أركز فيه وأحلل وأبحث.</span></label>
+                    <label><input type="radio" name="q9" value="social"><span>مكان فيه تواصل وتعاون مع أشخاص مختلفين.</span></label>
+                    <label><input type="radio" name="q9" value="creative"><span>مكان مرن يسمح بالتجربة والأفكار الجديدة.</span></label>
+                    <label><input type="radio" name="q9" value="tech"><span>بيئة تقنية فيها أدوات وأنظمة وتحديات.</span></label>
+                    <label><input type="radio" name="q9" value="practical"><span>مكان فيه حركة وتجارب وتنفيذ عملي.</span></label>
+                </div>
+
+                <div class="question career-question">
+                    <h4>10 - لما تتعلم حاجة جديدة، إيه الطريقة اللي بتخليك تفهمها أسرع؟</h4>
+
+                    <label><input type="radio" name="q10" value="analytical"><span>أقرأ وأفهم الفكرة وأسبابها الأول.</span></label>
+                    <label><input type="radio" name="q10" value="practical"><span>أطبق بإيدي وأتعلم من الأخطاء.</span></label>
+                    <label><input type="radio" name="q10" value="social"><span>أناقش حد أو أتعلم مع مجموعة.</span></label>
+                    <label><input type="radio" name="q10" value="creative"><span>أشوف أمثلة وأجرب بطريقتي الخاصة.</span></label>
+                    <label><input type="radio" name="q10" value="tech"><span>أستخدم أدوات رقمية أو أبني تجربة صغيرة.</span></label>
+                </div>
+
+                <div class="question career-question">
+                    <h4>11 - إيه نوع التأثير اللي نفسك تسيبه من خلال شغلك؟</h4>
+
+                    <label><input type="radio" name="q11" value="social"><span>أحسّن حياة الناس وأساعدهم يتقدموا.</span></label>
+                    <label><input type="radio" name="q11" value="tech"><span>أطوّر حلولًا تقنية تسهّل الحياة.</span></label>
+                    <label><input type="radio" name="q11" value="creative"><span>أقدم أفكارًا وتجارب تلهم الناس.</span></label>
+                    <label><input type="radio" name="q11" value="analytical"><span>أكتشف معلومات تساعد في اتخاذ قرارات أفضل.</span></label>
+                    <label><input type="radio" name="q11" value="practical"><span>أصنع منتجًا أو حلًا واضحًا يستفيد منه الناس.</span></label>
+                </div>
+
+                <div class="question career-question">
+                    <h4>12 - لو هتختار مشروعًا تبدأه الأسبوع الجاي، تختار إيه؟</h4>
+
+                    <label><input type="radio" name="q12" value="tech"><span>أصمم تطبيقًا أو موقعًا يحل مشكلة.</span></label>
+                    <label><input type="radio" name="q12" value="creative"><span>أصمم هوية أو حملة أو محتوى إبداعيًا.</span></label>
+                    <label><input type="radio" name="q12" value="social"><span>أنظم مبادرة أو نشاطًا يخدم مجموعة من الناس.</span></label>
+                    <label><input type="radio" name="q12" value="analytical"><span>أعمل بحثًا أو تحليلًا يكشف مشكلة أو فرصة.</span></label>
+                    <label><input type="radio" name="q12" value="practical"><span>أصنع نموذجًا أوليًا لمنتج أو أداة مفيدة.</span></label>
+                </div>
+
+                <button id="analyzeCareer" class="main-button" type="button">
+                    اكتشف بصمتي المهنية ✨
+                </button>
+
+                <div id="careerResult" class="career-result" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- REAL PROBLEM CHALLENGE -->
+        <section id="challenges" class="challenges-section">
+            <div class="section-heading">
+                <span>THINK · SOLVE · CREATE</span>
+                <h2>حوّل المشكلة إلى ابتكار</h2>
+
+                <p>
+                    العالم لا يحتاج إلى أفكار جميلة فقط،
+                    بل يحتاج إلى أشخاص يستطيعون حل المشكلات.
+                    اختر تحديًا وابدأ في ابتكار الحل.
+                </p>
+            </div>
+
+            <div class="challenge-cards">
+                <article class="challenge-card">
+                    <div class="challenge-icon">📚</div>
+                    <span class="challenge-category">التعليم</span>
+                    <h3>تشتت المصادر التعليمية</h3>
+                    <p>يجد الطلاب صعوبة في الوصول إلى مصادر تعليمية موثوقة ومنظمة.</p>
+                    <button class="challenge-button" data-problem="تشتت المصادر التعليمية">اختر هذا التحدي ←</button>
+                </article>
+
+                <article class="challenge-card">
+                    <div class="challenge-icon">♻️</div>
+                    <span class="challenge-category">البيئة</span>
+                    <h3>هدر الموارد</h3>
+                    <p>يتم التخلص من أشياء وموارد يمكن إعادة استخدامها والاستفادة منها.</p>
+                    <button class="challenge-button" data-problem="هدر الموارد">اختر هذا التحدي ←</button>
+                </article>
+
+                <article class="challenge-card">
+                    <div class="challenge-icon">🎓</div>
+                    <span class="challenge-category">الحياة الجامعية</span>
+                    <h3>فجوة المهارات</h3>
+                    <p>يتخرج بعض الطلاب دون امتلاك خبرة عملية كافية في مجالاتهم.</p>
+                    <button class="challenge-button" data-problem="فجوة المهارات">اختر هذا التحدي ←</button>
+                </article>
+
+                <article class="challenge-card">
+                    <div class="challenge-icon">🤝</div>
+                    <span class="challenge-category">المجتمع</span>
+                    <h3>ضعف التعاون الطلابي</h3>
+                    <p>يجد الطلاب صعوبة في تكوين فرق تجمع أصحاب المهارات المختلفة.</p>
+                    <button class="challenge-button" data-problem="ضعف التعاون الطلابي">اختر هذا التحدي ←</button>
+                </article>
+            </div>
+
+            <div class="idea-workspace" id="ideaWorkspace">
+                <div class="idea-heading">
+                    <span>YOUR INNOVATION SPACE</span>
+                    <h3>مساحة ابتكار الحلول 💡</h3>
+                    <p>اختر مشكلة من الأعلى، ثم ابدأ في كتابة فكرتك لحلها.</p>
+                </div>
+
+                <div class="selected-problem">
+                    <span>التحدي الذي اخترته:</span>
+                    <h4 id="selectedProblem">لم تختر تحديًا بعد</h4>
+                </div>
+
+                <form id="ideaForm">
+                    <label for="ideaTitle">اسم فكرتك</label>
+                    <input type="text" id="ideaTitle" placeholder="اكتب عنوانًا مبتكرًا لفكرتك" required>
+
+                    <label for="ideaDescription">كيف ستساعد فكرتك في حل المشكلة؟</label>
+                    <textarea id="ideaDescription" rows="5" placeholder="اشرح فكرتك وكيف ستنفذها..." required></textarea>
+
+                    <button type="submit" class="main-button">اعرض فكرتي ✨</button>
+                </form>
+
+                <div id="ideaResult" class="idea-result"></div>
+            </div>
+        </section>
+
+        <!-- GESR NEXT STEP PORTAL -->
+        <div id="gesrNextPortal"></div>
+        <!-- OPPORTUNITIES CENTER -->
+        <section id="opportunities" class="opportunities-section">
+            <div class="section-heading">
+                <span>YOUR NEXT OPPORTUNITY</span>
+                <h2>مركز فرص جسر</h2>
+
+                <p>
+                    فرص حقيقية تقرّبك من مستقبلك.
+                    اكتشف، شارك، واستعد لخطوتك القادمة.
+                </p>
+            </div>
+
+            <div class="opportunities-toolbar">
+
+                <div class="opportunity-filters" role="group" aria-label="تصفية الفرص">
+                    <button type="button" class="opportunity-filter active"
+                        data-filter="all" aria-pressed="true">
+                        كل الفرص
+                    </button>
+
+                    <button type="button" class="opportunity-filter"
+                        data-filter="training" aria-pressed="false">
+                        💻 التدريبات
+                    </button>
+
+                    <button type="button" class="opportunity-filter"
+                        data-filter="scholarship" aria-pressed="false">
+                        🎓 المنح والبرامج
+                    </button>
+
+                    <button type="button" class="opportunity-filter"
+                        data-filter="projects" aria-pressed="false">
+                        🤝 المشروعات
+                    </button>
+
+                    <button type="button" class="opportunity-filter"
+                        data-filter="competitions" aria-pressed="false">
+                        🏆 المسابقات والهاكاثونات
+                    </button>
+                </div>
+
+                <button type="button" class="share-opportunity-btn"
+                    id="openShareOpportunity">
+                    <span>＋</span>
+                    شارك فرصة مع الطلاب
+                </button>
+
+            </div>
+
+            <div class="opportunities-intro">
+                <div class="opportunities-intro-icon">🌉</div>
+
+                <div>
+                    <h3>فرصة واحدة ممكن تغيّر مسارك!</h3>
+                    <p>
+                        جسر يجمع لك فرص التدريب والتعلم والمشاركة في مكان واحد،
+                        ويساعدك على متابعة الفرص التي تناسب أهدافك.
+                    </p>
+                </div>
+            </div>
+
+            <div class="opportunities-grid" id="opportunitiesGrid"
+                aria-live="polite">
+
+                <div class="opportunities-empty" id="opportunitiesEmpty">
+                    <div class="empty-opportunity-icon">🔎</div>
+                    <h3>لسه بنجهّز فرصك القادمة!</h3>
+
+                    <p>
+                        مفيش فرص منشورة في الوقت الحالي.
+                        قريبًا هتلاقي هنا تدريبات ومنح ومشروعات ومسابقات
+                        بعد التحقق من مصادرها.
+                    </p>
+
+                    <span>خليك قريب من جسر ✨</span>
+                </div>
+
+            </div>
+
+            <div class="share-opportunity-panel" id="shareOpportunityPanel"
+                aria-live="polite" hidden>
+
+                <div class="share-opportunity-heading">
+                    <span>BE PART OF GESR</span>
+                    <h3>عندك فرصة مفيدة؟ شاركها معانا!</h3>
+
+                    <p>
+                        ساعد زملاءك في الوصول إلى فرص جديدة.
+                        كل فرصة يشاركها طالب ستخضع للمراجعة قبل نشرها.
+                    </p>
+                </div>
+
+                <form id="shareOpportunityForm">
+
+                    <div class="share-form-group">
+                        <label for="newOpportunityTitle">اسم الفرصة</label>
+                        <input type="text" id="newOpportunityTitle"
+                            name="title" placeholder="مثال: تدريب في تطوير الويب"
+                            required>
+                    </div>
+
+                    <div class="share-form-group">
+                        <label for="newOpportunityCategory">تصنيف الفرصة</label>
+                        <select id="newOpportunityCategory"
+                            name="category" required>
+                            <option value="">اختار تصنيف الفرصة</option>
+                            <option value="training">تدريب</option>
+                            <option value="scholarship">منحة أو برنامج</option>
+                            <option value="projects">مشروع</option>
+                            <option value="competitions">مسابقة أو هاكاثون</option>
+                        </select>
+                    </div>
+
+                    <div class="share-form-group">
+                        <label for="newOpportunityDescription">تفاصيل الفرصة</label>
+                        <textarea id="newOpportunityDescription"
+                            name="description" rows="4"
+                            placeholder="اكتب تفاصيل الفرصة والمتطلبات..."
+                            required></textarea>
+                    </div>
+
+                    <div class="share-form-group">
+                        <label for="newOpportunityDeadline">آخر موعد للتقديم</label>
+                        <input type="date" id="newOpportunityDeadline"
+                            name="deadline">
+                    </div>
+
+                    <div class="share-form-group">
+                        <label for="newOpportunityLink">رابط الفرصة أو التقديم</label>
+                        <input type="url" id="newOpportunityLink"
+                            name="link" placeholder="https://example.com">
+                    </div>
+
+                    <div class="share-form-notice">
+                        <span>🔍</span>
+                        <p>
+                            لن تظهر الفرصة للطلاب مباشرة.
+                            ستصل أولًا إلى قائمة المراجعة للتحقق من صحتها.
+                        </p>
+                    </div>
+
+                    <div class="share-form-actions">
+                        <button type="submit" class="main-button"
+                            id="submitOpportunity">
+                            إرسال للمراجعة
+                        </button>
+
+                        <button type="button" class="cancel-share-btn"
+                            id="closeShareOpportunity">
+                            إلغاء
+                        </button>
+                    </div>
+
+                    <div id="shareOpportunityMessage"
+                        aria-live="polite"></div>
+
+                </form>
+            </div>
+
+            <div class="my-opportunities-area">
+
+                <div class="my-opportunities-card">
+                    <div class="my-opportunities-icon">♡</div>
+
+                    <div>
+                        <h3>الفرص المحفوظة</h3>
+                        <p>
+                            احتفظ بالفرص التي تهمك وارجع إليها في أي وقت.
+                        </p>
+                    </div>
+
+                    <button type="button" id="showSavedOpportunities"
+                        class="secondary-opportunity-btn" disabled>
+                        قريبًا
+                    </button>
+                </div>
+
+                <div class="my-opportunities-card">
+                    <div class="my-opportunities-icon">📌</div>
+
+                    <div>
+                        <h3>تابع طلبات التقديم</h3>
+                        <p>
+                            تابع الفرص التي بدأت التقديم عليها واعرف وصلت لفين.
+                        </p>
+                    </div>
+
+                    <button type="button" id="showMyApplications"
+                        class="secondary-opportunity-btn" disabled>
+                        قريبًا
+                    </button>
+                </div>
+
+            </div>
+
+            <p class="demo-note">
+                يتم نشر الفرص بعد مراجعة بياناتها ومصادرها.
+                مشاركة الفرص من الطلاب لا تعني اعتمادها أو نشرها تلقائيًا.
+            </p>
+
+        </section>
+
+        <!-- INTERACTIVE JOURNEY -->
+        <section id="journey" class="journey-section">
+
+            <div class="section-heading">
+                <span>THE FUTURE LAB</span>
+                <h2>رحلتك مع جسر</h2>
+                <p>اختار محطتك، وخلي الروبوت يوصلك لخطوتك الجاية!</p>
+            </div>
+
+            <div class="journey-path">
+
+                <div class="journey-path-line"></div>
+
+                <div class="journey-robot" id="journeyRobot" aria-hidden="true">
+                    🤖
+                </div>
+
+                <!-- Station 01 -->
+                <button class="journey-station active"
+                    type="button" data-step="0"
+                    aria-label="المحطة الأولى: اكتشف نفسك">
+
+                    <span class="station-number">01</span>
+                    <span class="station-icon">🔍</span>
+                    <span class="station-name">Discover</span>
+                </button>
+
+                <!-- Station 02 -->
+                <button class="journey-station"
+                    type="button" data-step="1"
+                    aria-label="المحطة الثانية: اختر مشكلة حقيقية">
+
+                    <span class="station-number">02</span>
+                    <span class="station-icon">🎯</span>
+                    <span class="station-name">Challenge</span>
+                </button>
+
+                <!-- Station 03 -->
+                <button class="journey-station"
+                    type="button" data-step="2"
+                    aria-label="المحطة الثالثة: ابتكر حلًا">
+
+                    <span class="station-number">03</span>
+                    <span class="station-icon">💡</span>
+                    <span class="station-name">Create</span>
+                </button>
+
+                <!-- Station 04 -->
+                <button class="journey-station"
+                    type="button" data-step="3"
+                    aria-label="المحطة الرابعة: وثق إنجازك">
+
+                    <span class="station-number">04</span>
+                    <span class="station-icon">🏆</span>
+                    <span class="station-name">Prove</span>
+                </button>
+
+                <!-- Station 05 -->
+                <button class="journey-station"
+                    type="button" data-step="4"
+                    aria-label="المحطة الخامسة: انطلق نحو الفرص">
+
+                    <span class="station-number">05</span>
+                    <span class="station-icon">🚀</span>
+                    <span class="station-name">Connect</span>
+                </button>
+
+            </div>
+
+            <div class="journey-info" id="journeyInfo">
+
+                <span class="journey-info-label" id="journeyInfoLabel">
+                    STATION 01
+                </span>
+
+                <h3 id="journeyInfoTitle">اكتشف نفسك 🔍</h3>
+
+                <p id="journeyInfoDescription">
+                    ابدأ رحلتك بالتعرف على قدراتك واهتماماتك،
+                    واكتشف المجالات التي تناسبك.
+                </p>
+
+                <a href="#skills" class="main-button" id="journeyInfoLink">
+                    ابدأ الاكتشاف ←
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="logo">جسر <span>GESR</span></div>
+        <p>جسر بين ما تتعلمه اليوم وما تستطيع تحقيقه غدًا.</p>
+        <p class="copyright">© 2026 GESR - All Rights Reserved</p>
+    </footer>
+
+    <!-- JAVASCRIPT FILES -->
+    <script src="script.js"></script>
+    <script src="decorations/decorations.js"></script>
+    <script src="innovation.js"></script>
+    <script src="sound/sound.js"></script>
+    <script src="chick.js"></script>
+    <script src="journey.js"></script>
+    <script src="story.js"></script>
+
+    <!-- GESR ACCESSIBILITY -->
+    <div id="accessibilityWidget" class="accessibility-widget">
+
+        <button
+            type="button"
+            id="accessibilityToggle"
+            class="accessibility-toggle"
+            aria-label="فتح أدوات إمكانية الوصول"
+            aria-expanded="false">
+            ♿
+        </button>
+
+        <div
+            id="accessibilityPanel"
+            class="accessibility-panel"
+            hidden>
+
+            <h3>إمكانية الوصول</h3>
+            <p>خصص تجربتك على جسر بالطريقة المناسبة لك.</p>
+
+            <button type="button" id="increaseFont">
+                تكبير الخط +
+            </button>
+
+            <button type="button" id="decreaseFont">
+                تصغير الخط −
+            </button>
+
+            <button type="button" id="highContrast">
+                تباين عالي
+            </button>
+
+            <button type="button" id="reduceMotion">
+                إيقاف الحركة
+            </button>
+
+            <button type="button" id="readText">
+                قراءة النص صوتيًا
+            </button>
+
+            <button type="button" id="stopReading">
+                إيقاف القراءة الصوتية
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- GESR STORY BUTTON -->
+    <button
+        type="button"
+        id="gesrStoryToggle"
+        class="gesr-story-toggle"
+        aria-label="احكيلي حكاية جسر">
+        📖
+        <span>احكيلي حكاية جسر</span>
+    </button>
+
+    <!-- GESR STORY PRESENTATION -->
+    <section
+        id="gesrStory"
+        class="gesr-story"
+        hidden
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="gesrStoryTitle">
+
+        <div class="gesr-story-container">
+
+            <button
+                type="button"
+                id="gesrStoryClose"
+                class="gesr-story-close"
+                aria-label="إغلاق الحكاية">
+                ✕
+            </button>
+
+            <div class="gesr-story-screen">
+
+                <div class="gesr-story-heading">
+                    <span>GESR PRESENTATION</span>
+                    <h2 id="gesrStoryTitle">حكاية جسر 🌉</h2>
+                    <p>رحلة من اكتشاف الذات إلى صناعة المستقبل</p>
+                </div>
+
+                <div
+                    id="gesrStoryText"
+                    class="gesr-story-text"
+                    aria-live="polite">
+                    أهلًا بك في جسر! دعنا نحكي لك كيف بدأت الحكاية،
+                    ولماذا صممنا هذه الرحلة لتكون جسرًا بين دراستك ومستقبلك.
+                </div>
+
+                <div class="gesr-story-controls">
+
+                    <button type="button" id="gesrStoryPlay">
+                        ▶ تشغيل
+                    </button>
+
+                    <button type="button" id="gesrStoryPause">
+                        ⏸ إيقاف مؤقت
+                    </button>
+
+                    <button type="button" id="gesrStoryStop">
+                        ⏹ إيقاف القراءة
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="gesr-story-robot" aria-hidden="true">
+                <div class="gesr-story-robot-glow"></div>
+                <div class="gesr-story-robot-face">🤖</div>
+                <div class="gesr-story-robot-label">GESR GUIDE</div>
+            </div>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>

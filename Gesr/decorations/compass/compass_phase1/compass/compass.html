@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171b3a">
+  <meta name="description" content="بوصلتي - عالمك المستقبلي يبدأ من هنا">
+  <title>بوصلتي | My Future World</title>
+  <link rel="stylesheet" href="compass.css">
+</head>
+<body>
+  <main class="world-shell">
+   <header class="topbar">
+
+    <a class="brand" href="../../../../index.html" aria-label="العودة إلى جسر">
+        <span class="brand-mark">✦</span>
+        <span>
+            <strong>بوصلتي</strong>
+            <small>MY FUTURE WORLD</small>
+        </span>
+    </a>
+
+    <div class="top-progress">
+        <span>رحلتك المستقبلية</span>
+        <strong id="worldProgress">0 / 6 مناطق مكتملة</strong>
+    </div>
+
+    <a class="back-link" href="../../../../index.html">
+        العودة إلى جسر ↩
+    </a>
+
+</header>
+
+    <section class="intro">
+      <p class="eyebrow">YOUR JOURNEY · YOUR WORLD · YOUR FUTURE</p>
+      <h1>كل خطوة بتبني عالمك.</h1>
+      <p>اختاري جزيرة لاستكشافها. كلما تقدمتِ، هتكتشفي مناطق جديدة في عالمك.</p>
+    </section>
+
+    <section class="world-stage" aria-label="العالم ثلاثي الأبعاد">
+      <div id="worldCanvas" class="world-canvas">
+        <div class="loading" id="loadingMessage">بنجهز عالمك...</div>
+      </div>
+      <div class="stage-hint"><span class="hint-dot"></span> اضغطي على جزيرة للانتقال إليها</div>
+      <div class="island-panel" id="islandPanel" aria-live="polite">
+        <button class="panel-close" id="closePanel" type="button" aria-label="إغلاق">×</button>
+        <span class="panel-kicker" id="panelKicker">YOUR WORLD</span>
+        <h2 id="panelTitle">جزيرة البداية</h2>
+        <p id="panelDescription">هنا تبدأ رحلتك.</p>
+        <div class="panel-status" id="panelStatus">مفتوحة للاستكشاف</div>
+        <button class="panel-action" id="panelAction" type="button">استكشف الجزيرة ←</button>
+      </div>
+      <!-- SKILLS ISLAND HOLOGRAM -->
+<section class="skills-hologram" id="skillsHologram" hidden>
+
+    <div class="hologram-header">
+        <span>✦ GESR AI GUIDE</span>
+        <button type="button" id="closeHologram" aria-label="إغلاق">×</button>
+    </div>
+
+    <div class="hologram-content">
+
+        <p class="hologram-kicker">YOUR PERSONAL LEARNING PATH</p>
+
+        <h2 id="hologramTitle">خطة تطوير مهاراتك</h2>
+
+        <p id="hologramIntro">
+            بنجهز لك مسارك التعليمي بناءً على بصمتك المهنية.
+        </p>
+
+        <div class="profile-summary">
+            <div>
+                <span>مجالك الأساسي</span>
+                <strong id="profilePrimary">--</strong>
+            </div>
+
+            <div>
+                <span>مجالك الثانوي</span>
+                <strong id="profileSecondary">--</strong>
+            </div>
+        </div>
+
+        <h3>المهارات المقترحة ليك</h3>
+
+        <div id="skillsList" class="skills-list">
+            <!-- المهارات هتظهر هنا تلقائيًا -->
+        </div>
+
+    </div>
+
+</section>
+<!-- END SKILLS ISLAND HOLOGRAM -->
+ <!-- PROJECTS ISLAND HOLOGRAM -->
+<section class="skills-hologram projects-hologram" id="projectsHologram" hidden>
+
+    <div class="hologram-header">
+        <span>✦ GESR AI PROJECT GUIDE</span>
+        <button type="button" id="closeProjectsHologram" aria-label="إغلاق">×</button>
+    </div>
+
+    <div class="hologram-content">
+
+        <p class="hologram-kicker">YOUR PERSONAL PROJECT SPACE</p>
+
+        <h2>من المهارة إلى مشروع حقيقي 🚀</h2>
+
+        <p id="projectsIntro">
+            اختاري مشروعًا يناسب مهاراتك وابدئي في بناء معرض أعمالك.
+        </p>
+
+        <div class="profile-summary">
+            <div>
+                <span>مجالك الأساسي</span>
+                <strong id="projectsPrimary">--</strong>
+            </div>
+
+            <div>
+                <span>مجالك الثانوي</span>
+                <strong id="projectsSecondary">--</strong>
+            </div>
+        </div>
+
+        <h3>✦ مشروعات مقترحة ليك</h3>
+
+        <div id="projectSuggestions" class="skills-list">
+            <!-- المشروعات المناسبة هتظهر هنا -->
+        </div>
+
+        <div class="portfolio-divider"></div>
+
+        <h3>📁 معرض أعمالي الشخصي</h3>
+
+        <p>
+            هنا هتتجمع المشروعات اللي اخترتي تضيفيها لمعرض أعمالك.
+        </p>
+
+        <div id="portfolioProjects" class="skills-list">
+            <!-- المشروعات المضافة هتظهر هنا -->
+        </div>
+
+        <p id="portfolioEmpty">
+            لسه معرض أعمالك فاضي. اختاري مشروعًا من المقترحات وابدئي رحلتك!
+        </p>
+
+    </div>
+
+</section>
+<!-- END PROJECTS ISLAND HOLOGRAM -->
+ <!-- ACHIEVEMENTS ISLAND HOLOGRAM -->
+<section class="skills-hologram achievements-hologram"
+    id="achievementsHologram" hidden>
+
+    <div class="hologram-header">
+        <span>✦ GESR ACHIEVEMENT SPACE</span>
+        <button type="button"
+            id="closeAchievementsHologram"
+            aria-label="إغلاق">×</button>
+    </div>
+
+    <div class="hologram-content">
+
+        <p class="hologram-kicker">YOUR ACHIEVEMENTS · YOUR SUCCESS</p>
+
+        <h2>وادي إنجازاتي 🏆</h2>
+
+        <p>
+            كل خطوة عملتها تستحق إنك تفتخر بيها.
+            اجمع هنا روابط إنجازاتك واحتفظ بيها في مكان واحد.
+        </p>
+
+        <div class="achievement-counter">
+            <span>إنجازاتي التي جمعتها</span>
+            <strong id="achievementCount">0</strong>
+        </div>
+
+        <h3>✦ ملف إنجازاتي</h3>
+
+        <div class="achievement-categories">
+
+            <button type="button"
+                class="achievement-category"
+                data-achievement-category="courses">
+                🎓 كورساتي
+                <span>إضافة روابط الكورسات</span>
+            </button>
+
+            <button type="button"
+                class="achievement-category"
+                data-achievement-category="projects">
+                💻 مشروعاتي
+                <span>إضافة روابط مشروعاتي</span>
+            </button>
+
+            <button type="button"
+                class="achievement-category"
+                data-achievement-category="certificates">
+                🏆 شهاداتي
+                <span>إضافة روابط الشهادات</span>
+            </button>
+
+            <button type="button"
+                class="achievement-category"
+                data-achievement-category="training">
+                💼 تدريباتي
+                <span>إضافة روابط التدريبات</span>
+            </button>
+
+            <button type="button"
+                class="achievement-category"
+                data-achievement-category="professional">
+                📁 ملفاتي المهنية
+                <span>رابط البورتفوليو والـ CV</span>
+            </button>
+
+        </div>
+
+        <div id="achievementForm" hidden>
+
+            <div class="portfolio-divider"></div>
+
+            <h3 id="achievementFormTitle">إضافة إنجاز جديد</h3>
+
+            <label for="achievementName">اسم الإنجاز</label>
+            <input
+                type="text"
+                id="achievementName"
+                placeholder="اكتبي اسم الإنجاز">
+
+            <label for="achievementLink">رابط الإنجاز</label>
+            <input
+                type="url"
+                id="achievementLink"
+                placeholder="https://example.com">
+
+            <button type="button"
+                class="panel-action"
+                id="saveAchievement">
+                حفظ الإنجاز
+            </button>
+
+            <button type="button"
+                class="panel-action"
+                id="cancelAchievement">
+                إلغاء
+            </button>
+
+        </div>
+
+        <div class="portfolio-divider"></div>
+
+        <h3>🌟 إنجازاتي المضافة</h3>
+
+        <div id="achievementsList" class="skills-list">
+        </div>
+
+        <p id="achievementsEmpty">
+            لسه مفيش إنجازات هنا. أول إنجاز ليك مستنيكي!
+        </p>
+
+        <p class="achievement-encouragement">
+            ✨ افتخري بكل خطوة وصلتي لها، فكل إنجاز صغير
+            هو بداية لحاجة أكبر.
+        </p>
+
+    </div>
+
+</section>
+<!-- END ACHIEVEMENTS ISLAND HOLOGRAM -->
+ <!-- FUTURE DESTINATION ISLAND HOLOGRAM -->
+<section class="skills-hologram destination-hologram"
+    id="destinationHologram" hidden>
+
+    <div class="hologram-header">
+        <span>✦ GESR FUTURE DESTINATION</span>
+        <button type="button"
+            id="closeDestinationHologram"
+            aria-label="إغلاق">×</button>
+    </div>
+
+    <div class="hologram-content">
+
+        <p class="hologram-kicker">EXPLORE YOUR FUTURE CAREER</p>
+
+        <h2>وجهتك المستقبلية 🚀</h2>
+
+        <p>
+            اكتشف المجالات المهنية والوظائف الموجودة داخل كل مجال،
+            واعرف المهارات والمتطلبات التي تحتاجها للوصول إلى الوظيفة المناسبة لك.
+        </p>
+
+        <!-- اختيار المجال -->
+        <h3>🌍 أولًا: اختار مجالك</h3>
+
+        <div id="careerFields" class="career-fields">
+            <!-- المجالات ستُضاف هنا -->
+        </div>
+
+        <!-- الوظائف -->
+        <div id="careerJobsSection" hidden>
+
+            <div class="portfolio-divider"></div>
+
+            <h3>💼 الوظائف المتاحة في المجال</h3>
+
+            <div id="careerJobs" class="career-jobs">
+                <!-- الوظائف ستُضاف هنا -->
+            </div>
+
+        </div>
+
+        <!-- تفاصيل الوظيفة -->
+        <div id="careerJobDetails" hidden>
+
+            <div class="portfolio-divider"></div>
+
+            <h3 id="careerJobTitle">تفاصيل الوظيفة</h3>
+
+            <p id="careerJobDescription"></p>
+
+            <h3>🧩 متطلبات الوظيفة</h3>
+
+            <div id="careerJobRequirements"></div>
+
+<!-- CAREER WORK PLACES MAP -->
+<div class="career-workplaces-section">
+
+    <div class="portfolio-divider"></div>
+
+    <h3>🌍 أين يمكنك العمل؟</h3>
+
+    <p>
+        استكشف الشركات والمنصات المرتبطة بهذه الوظيفة.
+    </p>
+
+    <div id="careerWorkPlaces" class="career-workplaces">
+        <!-- أسماء الشركات والمنصات -->
+    </div>
+
+</div>
+            <div class="portfolio-divider"></div>
+
+            <h3>🎯 قيّم استعدادك</h3>
+
+            <div id="careerReadiness">
+                <p>اختار وظيفة علشان نقيّم مدى استعدادك ليها.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- END FUTURE DESTINATION ISLAND HOLOGRAM -->
+      <div class="world-legend">
+        <span><i class="legend-open"></i> متاحة</span>
+        <span><i class="legend-hidden"></i> لم تُكتشف بعد</span>
+      </div>
+    </section>
+
+    <section class="welcome-card">
+      <div class="guide-avatar" aria-hidden="true">🤖</div>
+      <div>
+        <span class="guide-name">GESR EXPLORER</span>
+        <p id="guideMessage">أهلًا بيك في عالمك! ابدئي من جزيرة البداية، وأنا هكون معاكي في كل خطوة.</p>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span>GESR × MY FUTURE WORLD</span>
+      <span>نسخة تجريبية أولى · Phase 1</span>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="compass-data.js"></script>
+  <script src="compass-world.js"></script>
+  <script src="compass.js"></script>
+ <script src="../../../../sound/sound.js"></script>
+</body>
+</html>

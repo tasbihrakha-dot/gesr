@@ -1,0 +1,2644 @@
+/* =====================================
+   GESR DECORATIONS
+   ===================================== */
+
+
+/* =====================================
+   FIRST ROBOT: VERTICAL JOURNEY SLIDE
+   ===================================== */
+
+#gesrSlideScene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+    z-index: 1000;
+    overflow: visible;
+}
+
+#gesrSlideTrack {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.gesr-slide-shadow {
+    fill: none;
+    stroke: rgba(139, 92, 246, 0.13);
+    stroke-width: 12;
+    stroke-linecap: round;
+    filter: blur(5px);
+}
+
+.gesr-slide-rail {
+    fill: none;
+    stroke: url(#gesrSlideGradient);
+    stroke-width: 4;
+    stroke-linecap: round;
+    filter:
+        drop-shadow(0 0 5px rgba(139, 92, 246, 0.45))
+        drop-shadow(0 0 8px rgba(6, 182, 212, 0.25));
+}
+
+.gesr-slide-inner {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.85);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+}
+
+
+/* =====================================
+   JOURNEY ROBOT
+   ===================================== */
+
+#gesrRobot {
+    position: absolute;
+    width: 150px;
+    height: 190px;
+    transform-origin: center center;
+    pointer-events: none;
+    z-index: 30;
+    filter: drop-shadow(0 8px 15px rgba(108, 43, 217, 0.22));
+}
+
+.gesr-robot-aura {
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    top: 15px;
+    left: -5px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(6, 182, 212, 0.25),
+        rgba(108, 43, 217, 0.10),
+        transparent 70%
+    );
+    filter: blur(12px);
+    z-index: 0;
+}
+
+.gesr-robot-antenna {
+    position: absolute;
+    width: 6px;
+    height: 20px;
+    top: 0;
+    left: 72px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #EC75D8, #8B5CF6);
+    box-shadow: 0 0 10px rgba(236, 117, 216, 0.7);
+    z-index: 3;
+}
+
+#gesrRobot .gesr-robot-head {
+    position: absolute;
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    width: 100px;
+    height: 76px;
+    top: 20px;
+    left: 25px;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #ffffff, #dceeff);
+    border: 3px solid #8B5CF6;
+    box-shadow:
+        0 8px 20px rgba(108, 43, 217, 0.18),
+        inset 0 0 12px rgba(6, 182, 212, 0.15);
+    box-sizing: border-box;
+    z-index: 5;
+}
+
+#gesrRobot .gesr-robot-face {
+    position: absolute;
+    display: flex;
+    visibility: visible;
+    opacity: 1;
+    inset: 9px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #18233f, #263b61);
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    z-index: 6;
+    box-sizing: border-box;
+}
+
+#gesrRobot .gesr-robot-eye {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    flex: 0 0 12px;
+    width: 12px;
+    height: 16px;
+    border-radius: 50%;
+    background: #06B6D4;
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.8);
+    animation: gesrBlink 4s infinite;
+}
+
+#gesrRobot .gesr-robot-mouth {
+    position: absolute;
+    display: block;
+    width: 18px;
+    height: 5px;
+    bottom: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 10px;
+    background: #EC75D8;
+}
+
+#gesrRobot .gesr-robot-body {
+    position: absolute;
+    display: block;
+    width: 72px;
+    height: 65px;
+    top: 102px;
+    left: 39px;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #ffffff, #d9eaff);
+    border: 3px solid #8B5CF6;
+    box-shadow: 0 8px 15px rgba(108, 43, 217, 0.15);
+    box-sizing: border-box;
+    z-index: 4;
+}
+
+.gesr-robot-core {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    top: 18px;
+    left: 21px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #06B6D4, #8B5CF6);
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.6);
+}
+
+.gesr-robot-arm {
+    position: absolute;
+    width: 18px;
+    height: 48px;
+    top: 108px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #dceeff, #8B5CF6);
+    transform-origin: top center;
+    z-index: 3;
+}
+
+.gesr-robot-arm.left {
+    left: 18px;
+    transform: rotate(25deg);
+}
+
+.gesr-robot-arm.right {
+    right: 18px;
+    transform: rotate(-25deg);
+}
+
+.gesr-robot-leg {
+    position: absolute;
+    width: 20px;
+    height: 30px;
+    top: 158px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #8B5CF6, #06B6D4);
+    z-index: 2;
+}
+
+.gesr-robot-leg.left {
+    left: 48px;
+}
+
+.gesr-robot-leg.right {
+    right: 48px;
+}
+
+#gesrRobot.is-sliding .gesr-robot-arm.left {
+    animation: gesrArmLeft 0.7s ease-in-out infinite alternate;
+}
+
+#gesrRobot.is-sliding .gesr-robot-arm.right {
+    animation: gesrArmRight 0.7s ease-in-out infinite alternate;
+}
+
+
+/* =====================================
+   SECOND CHARACTER: CAREER JELLYFISH
+   ===================================== */
+
+#gesrCareerRobotScene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+    z-index: 5;
+    overflow: visible;
+}
+
+#gesrCareerRobot {
+    position: absolute;
+    width: 180px;
+    height: 240px;
+    transform-origin: center center;
+    pointer-events: none;
+    filter: drop-shadow(0 10px 20px rgba(108, 43, 217, 0.18));
+}
+
+/* Make the jellyfish bigger */
+
+
+/* JELLYFISH AURA */
+
+.jelly-aura {
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    top: 15px;
+    left: 5px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(6, 182, 212, 0.30),
+        rgba(139, 92, 246, 0.20),
+        rgba(236, 117, 216, 0.12),
+        transparent 72%
+    );
+    filter: blur(18px);
+    animation: jellyAuraPulse 4s ease-in-out infinite;
+}
+
+
+/* FLOATING ORBITS */
+
+.jelly-orbit {
+    position: absolute;
+    border: 1px solid rgba(6, 182, 212, 0.45);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.jelly-orbit-one {
+    width: 155px;
+    height: 55px;
+    top: 75px;
+    left: 12px;
+    transform: rotate(-25deg);
+    animation: jellyOrbitOne 10s linear infinite;
+}
+
+.jelly-orbit-two {
+    width: 175px;
+    height: 75px;
+    top: 65px;
+    left: 2px;
+    border-color: rgba(236, 117, 216, 0.4);
+    transform: rotate(35deg);
+    animation: jellyOrbitTwo 13s linear infinite;
+}
+
+
+/* MAIN GLASS BELL */
+
+.jelly-bell {
+    position: absolute;
+    top: 28px;
+    left: 35px;
+    width: 110px;
+    height: 95px;
+    border-radius: 58px 58px 34px 34px;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.92),
+        rgba(190, 225, 255, 0.68) 35%,
+        rgba(139, 92, 246, 0.55) 75%,
+        rgba(236, 117, 216, 0.48)
+    );
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+        inset 0 8px 18px rgba(255, 255, 255, 0.8),
+        inset 0 -10px 20px rgba(6, 182, 212, 0.25),
+        0 0 15px rgba(139, 92, 246, 0.45),
+        0 0 35px rgba(6, 182, 212, 0.25);
+    overflow: hidden;
+    z-index: 5;
+    animation: jellyBellFloat 3s ease-in-out infinite;
+}
+
+
+/* GLASS REFLECTION */
+
+.jelly-bell-shine {
+    position: absolute;
+    top: 10px;
+    left: 17px;
+    width: 17px;
+    height: 55px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.75);
+    filter: blur(5px);
+    transform: rotate(25deg);
+}
+
+.jelly-bell-glow {
+    position: absolute;
+    right: 10px;
+    bottom: 8px;
+    width: 40px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(6, 182, 212, 0.35);
+    filter: blur(10px);
+}
+/* JELLYFISH CAP */
+
+.jelly-cap {
+    position: absolute;
+    top: 5px;
+    left: 57px;
+    width: 66px;
+    height: 32px;
+    border-radius: 35px 35px 8px 8px;
+    background: linear-gradient(
+        135deg,
+        #EC75D8,
+        #8B5CF6 55%,
+        #06B6D4
+    );
+    border: 2px solid rgba(255,255,255,0.9);
+    box-shadow:
+        0 0 12px rgba(139,92,246,0.65),
+        inset 0 4px 8px rgba(255,255,255,0.45);
+    transform: rotate(-8deg);
+    z-index: 9;
+}
+
+.jelly-cap::before {
+    content: "✦";
+    position: absolute;
+    top: 3px;
+    left: 26px;
+    color: white;
+    font-size: 15px;
+    text-shadow: 0 0 8px white;
+}
+
+.jelly-cap::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: -5px;
+    width: 72px;
+    height: 7px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, #06B6D4, #EC75D8);
+    box-shadow: 0 0 9px rgba(6,182,212,0.7);
+}
+
+
+/* JELLYFISH FACE */
+
+.jelly-face {
+    position: absolute;
+    top: 38px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    z-index: 7;
+}
+
+.jelly-eye {
+    display: block;
+    width: 10px;
+    height: 14px;
+    border-radius: 50%;
+    background: #26345b;
+    box-shadow:
+        0 0 5px rgba(38, 52, 91, 0.4),
+        0 0 10px rgba(255, 255, 255, 0.7);
+    animation: jellyBlink 4s infinite;
+}
+
+.jelly-smile {
+    position: absolute;
+    top: 17px;
+    left: 50%;
+    width: 17px;
+    height: 8px;
+    transform: translateX(-50%);
+    border-bottom: 2px solid #8B3F9E;
+    border-radius: 50%;
+}
+
+
+/* BLUSH */
+
+.jelly-blush {
+    position: absolute;
+    top: 61px;
+    width: 13px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(236, 117, 216, 0.75);
+    filter: blur(3px);
+    z-index: 7;
+}
+
+.jelly-blush.blush-left {
+    left: 17px;
+}
+
+.jelly-blush.blush-right {
+    right: 17px;
+}
+
+
+/* TENTACLES CONTAINER */
+
+.jelly-tentacles {
+    position: absolute;
+    top: 105px;
+    left: 37px;
+    width: 106px;
+    height: 95px;
+    z-index: 4;
+}
+
+
+/* INDIVIDUAL TENTACLES */
+
+.jelly-tentacle {
+    position: absolute;
+    top: 0;
+    display: block;
+    width: 8px;
+    height: 65px;
+    border-radius: 0 0 12px 12px;
+    transform-origin: top center;
+    background: linear-gradient(
+        180deg,
+        rgba(139, 92, 246, 0.9),
+        rgba(6, 182, 212, 0.75),
+        rgba(236, 117, 216, 0.45)
+    );
+    box-shadow:
+        0 0 8px rgba(6, 182, 212, 0.35),
+        inset 2px 0 3px rgba(255, 255, 255, 0.6);
+}
+
+.tentacle-one {
+    left: 4px;
+    height: 53px;
+    animation: jellyTentacleOne 2.2s ease-in-out infinite alternate;
+}
+
+.tentacle-two {
+    left: 22px;
+    height: 76px;
+    width: 7px;
+    animation: jellyTentacleTwo 2.7s ease-in-out infinite alternate;
+}
+
+.tentacle-three {
+    left: 39px;
+    height: 62px;
+    animation: jellyTentacleThree 2.4s ease-in-out infinite alternate;
+}
+
+.tentacle-four {
+    left: 57px;
+    height: 82px;
+    width: 7px;
+    animation: jellyTentacleFour 2.8s ease-in-out infinite alternate;
+}
+
+.tentacle-five {
+    left: 74px;
+    height: 59px;
+    animation: jellyTentacleFive 2.1s ease-in-out infinite alternate;
+}
+
+.tentacle-six {
+    left: 91px;
+    height: 70px;
+    width: 6px;
+    animation: jellyTentacleSix 2.5s ease-in-out infinite alternate;
+}
+
+
+/* TENTACLE GLOW */
+
+.jelly-bottom-glow {
+    position: absolute;
+    top: 180px;
+    left: 45px;
+    width: 90px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(6, 182, 212, 0.3);
+    filter: blur(12px);
+    animation: jellyBottomGlow 3s ease-in-out infinite;
+}
+
+
+/* FLOATING SPARKLES */
+
+.jelly-spark {
+    position: absolute;
+    color: #EC75D8;
+    text-shadow:
+        0 0 6px #EC75D8,
+        0 0 14px rgba(236, 117, 216, 0.8);
+    z-index: 8;
+}
+
+.spark-one {
+    top: 30px;
+    right: 18px;
+    font-size: 17px;
+    animation: jellySparkOne 2.5s ease-in-out infinite;
+}
+
+.spark-two {
+    top: 112px;
+    left: 5px;
+    font-size: 20px;
+    color: #06B6D4;
+    text-shadow: 0 0 12px #06B6D4;
+    animation: jellySparkTwo 3s ease-in-out infinite;
+}
+
+.spark-three {
+    top: 165px;
+    right: 8px;
+    font-size: 30px;
+    color: #8B5CF6;
+    animation: jellySparkThree 2s ease-in-out infinite;
+}
+
+
+/* LABEL */
+
+.jelly-label {
+    position: absolute;
+    top: 210px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 5px 11px;
+    border-radius: 20px;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    background: rgba(255, 255, 255, 0.82);
+    color: #6C2BD9;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    box-shadow: 0 4px 15px rgba(108, 43, 217, 0.12);
+}
+
+
+/* =====================================
+   CAREER JELLYFISH MOVEMENT
+   ===================================== */
+
+#gesrCareerRobot.career-robot-moving {
+    animation: careerJellyFloat 3s ease-in-out infinite;
+}
+
+
+/* =====================================
+   ANIMATIONS
+   ===================================== */
+
+/* JOURNEY ROBOT */
+
+@keyframes gesrBlink {
+    0%, 44%, 48%, 100% {
+        transform: scaleY(1);
+    }
+
+    46% {
+        transform: scaleY(0.1);
+    }
+}
+
+@keyframes gesrArmLeft {
+    from {
+        transform: rotate(15deg);
+    }
+
+    to {
+        transform: rotate(45deg);
+    }
+}
+
+@keyframes gesrArmRight {
+    from {
+        transform: rotate(-15deg);
+    }
+
+    to {
+        transform: rotate(-45deg);
+    }
+}
+
+
+/* CAREER JELLYFISH */
+
+@keyframes careerJellyFloat {
+    0%, 100% {
+        margin-top: 0;
+    }
+
+    50% {
+        margin-top: -9px;
+    }
+}
+
+@keyframes jellyBellFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+
+    50% {
+        transform: translateY(-6px) rotate(2deg);
+    }
+}
+
+@keyframes jellyAuraPulse {
+    0%, 100% {
+        opacity: 0.55;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.12);
+    }
+}
+
+@keyframes jellyOrbitOne {
+    from {
+        transform: rotate(-25deg);
+    }
+
+    to {
+        transform: rotate(335deg);
+    }
+}
+
+@keyframes jellyOrbitTwo {
+    from {
+        transform: rotate(35deg);
+    }
+
+    to {
+        transform: rotate(-325deg);
+    }
+}
+
+@keyframes jellyBlink {
+    0%, 44%, 48%, 100% {
+        transform: scaleY(1);
+    }
+
+    46% {
+        transform: scaleY(0.12);
+    }
+}
+
+@keyframes jellyTentacleOne {
+    from {
+        transform: rotate(-12deg);
+    }
+
+    to {
+        transform: rotate(13deg);
+    }
+}
+
+@keyframes jellyTentacleTwo {
+    from {
+        transform: rotate(10deg);
+    }
+
+    to {
+        transform: rotate(-13deg);
+    }
+}
+
+@keyframes jellyTentacleThree {
+    from {
+        transform: rotate(-8deg);
+    }
+
+    to {
+        transform: rotate(12deg);
+    }
+}
+
+@keyframes jellyTentacleFour {
+    from {
+        transform: rotate(12deg);
+    }
+
+    to {
+        transform: rotate(-10deg);
+    }
+}
+
+@keyframes jellyTentacleFive {
+    from {
+        transform: rotate(-13deg);
+    }
+
+    to {
+        transform: rotate(10deg);
+    }
+}
+
+@keyframes jellyTentacleSix {
+    from {
+        transform: rotate(9deg);
+    }
+
+    to {
+        transform: rotate(-12deg);
+    }
+}
+
+@keyframes jellyBottomGlow {
+    0%, 100% {
+        opacity: 0.4;
+        transform: scaleX(0.8);
+    }
+
+    50% {
+        opacity: 0.9;
+        transform: scaleX(1.2);
+    }
+}
+
+@keyframes jellySparkOne {
+    0%, 100% {
+        opacity: 0.4;
+        transform: translateY(0) scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(-8px) scale(1.2);
+    }
+}
+
+@keyframes jellySparkTwo {
+    0%, 100% {
+        opacity: 0.5;
+        transform: translateY(0) rotate(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(-7px) rotate(35deg);
+    }
+}
+
+@keyframes jellySparkThree {
+    0%, 100% {
+        opacity: 0.4;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+
+/* =====================================
+   MOBILE
+   ===================================== */
+
+@media (max-width: 750px) {
+    .gesr-slide-shadow {
+        stroke-width: 9;
+    }
+
+    .gesr-slide-rail {
+        stroke-width: 3;
+    }
+    .gesr-slide-inner {
+        stroke-width: 1;
+    }
+
+    #gesrCareerRobotScene {
+        z-index: 5;
+    }
+}
+
+
+/* =====================================
+   ACCESSIBILITY
+   ===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    #gesrRobot *,
+    #gesrRobot.is-sliding *,
+    #gesrCareerRobot *,
+    #gesrCareerRobot.career-robot-moving * {
+        animation: none !important;
+    }
+}
+/* =====================================
+   THIRD ROBOT: CHALLENGE BOT
+===================================== */
+
+#gesrChallengeRobotScene {
+    position: absolute;
+    top: 50%;
+    left: -190px;
+    width: 180px;
+    height: 300px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 5;
+}
+
+#gesrChallengeRobot {
+    position: relative;
+    width: 150px;
+    height: 230px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-style: preserve-3d;
+    animation: challengeRobotSpin 9s linear infinite;
+}
+
+.challenge-robot-aura {
+    position: absolute;
+    width: 145px;
+    height: 175px;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        rgba(108,43,217,0.3),
+        rgba(6,182,212,0.3),
+        rgba(236,117,216,0.25)
+    );
+    filter: blur(28px);
+}
+
+.challenge-robot-orbit {
+    position: absolute;
+    width: 145px;
+    height: 65px;
+    border: 2px solid rgba(6,182,212,0.65);
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(6,182,212,0.35);
+}
+
+.challenge-robot-orbit.orbit-one {
+    transform: rotate(-35deg);
+}
+
+.challenge-robot-orbit.orbit-two {
+    width: 155px;
+    height: 85px;
+    border-color: rgba(108,43,217,0.65);
+    transform: rotate(35deg);
+}
+
+.challenge-robot-orbit.orbit-three {
+    width: 120px;
+    height: 185px;
+    border-color: rgba(236,117,216,0.5);
+    transform: rotate(55deg);
+}
+
+.challenge-robot-head {
+    position: absolute;
+    top: 35px;
+    width: 82px;
+    height: 72px;
+    border-radius: 25px 25px 20px 20px;
+    background: linear-gradient(145deg, #E9FDFF, #A5EAF5 45%, #8B5CF6);
+    border: 2px solid rgba(255,255,255,0.8);
+    box-shadow:
+        inset -8px -7px 15px rgba(108,43,217,0.25),
+        0 0 22px rgba(6,182,212,0.6);
+    z-index: 3;
+}
+
+.challenge-robot-face {
+    position: absolute;
+    top: 25px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 19px;
+}
+
+.challenge-robot-eye {
+    width: 8px;
+    height: 11px;
+    border-radius: 50%;
+    background: #30204E;
+    box-shadow: 0 0 7px rgba(48,32,78,0.3);
+}
+
+.challenge-robot-smile {
+    position: absolute;
+    top: 18px;
+    width: 15px;
+    height: 7px;
+    border-bottom: 2px solid #30204E;
+    border-radius: 50%;
+}
+
+.challenge-robot-body {
+    position: absolute;
+    top: 112px;
+    width: 70px;
+    height: 72px;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #D9FBFF, #8B5CF6 75%);
+    border: 2px solid rgba(255,255,255,0.75);
+    box-shadow:
+        inset -7px -7px 15px rgba(108,43,217,0.3),
+        0 0 20px rgba(108,43,217,0.35);
+    z-index: 2;
+}
+
+.challenge-robot-core {
+    position: absolute;
+    top: 20px;
+    left: 24px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow:
+        0 0 8px #FFFFFF,
+        0 0 18px #06B6D4,
+        0 0 28px #06B6D4;
+}
+
+.challenge-robot-chest-light {
+    position: absolute;
+    bottom: 10px;
+    left: 28px;
+    width: 10px;
+    height: 4px;
+    border-radius: 5px;
+    background: #FBCFE8;
+    box-shadow: 0 0 9px #EC75D8;
+}
+
+.challenge-robot-antenna {
+    position: absolute;
+    top: 13px;
+    width: 3px;
+    height: 25px;
+    background: linear-gradient(#06B6D4, #8B5CF6);
+    border-radius: 5px;
+    z-index: 4;
+}
+
+.challenge-robot-antenna span {
+    position: absolute;
+    top: -7px;
+    left: -4px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow:
+        0 0 8px #FFFFFF,
+        0 0 18px #06B6D4;
+}
+
+.challenge-robot-arm {
+    position: absolute;
+    top: 120px;
+    width: 17px;
+    height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #B9F5FF, #8B5CF6);
+    box-shadow: 0 0 10px rgba(6,182,212,0.35);
+    z-index: 1;
+}
+
+.challenge-robot-arm.arm-left {
+    left: 26px;
+    transform: rotate(25deg);
+}
+
+.challenge-robot-arm.arm-right {
+    right: 26px;
+    transform: rotate(-25deg);
+}
+
+.challenge-robot-base {
+    position: absolute;
+    bottom: 27px;
+    width: 90px;
+    height: 15px;
+    border-radius: 50%;
+    background: rgba(6,182,212,0.2);
+    border: 1px solid rgba(6,182,212,0.6);
+    box-shadow: 0 0 18px rgba(6,182,212,0.45);
+}
+
+.challenge-robot-spark {
+    position: absolute;
+    color: #06B6D4;
+    text-shadow: 0 0 12px #06B6D4;
+    font-size: 20px;
+}
+
+.challenge-robot-spark.spark-one {
+    top: 35px;
+    left: 12px;
+}
+
+.challenge-robot-spark.spark-two {
+    right: 8px;
+    top: 95px;
+    color: #EC75D8;
+    text-shadow: 0 0 12px #EC75D8;
+}
+
+.challenge-robot-spark.spark-three {
+    bottom: 45px;
+    left: 20px;
+    color: #A78BFA;
+    text-shadow: 0 0 12px #A78BFA;
+}
+
+.challenge-robot-label {
+    position: absolute;
+    bottom: -5px;
+    color: #6C2BD9;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(108,43,217,0.3);
+}
+
+@keyframes challengeRobotSpin {
+    from {
+        transform: rotateY(0deg);
+    }
+    to {
+        transform: rotateY(360deg);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+    #gesrChallengeRobotScene {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        height: 190px;
+        margin: 0 auto 15px;
+        transform: none;
+    }
+
+    #gesrChallengeRobot {
+        transform: scale(0.72);
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    #gesrChallengeRobot {
+        animation: none;
+    }
+}
+/* =====================================
+   GESR NEXT STEP PORTAL
+===================================== */
+
+#gesrNextPortal {
+    position: relative;
+    width: 100%;
+    padding: 65px 20px;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(
+            ellipse at 50% 50%,
+            rgba(108, 43, 217, 0.10),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #F8F9FC,
+            #F5F0FF,
+            #ECFCFF
+        );
+}
+
+#gesrNextPortal::before,
+#gesrNextPortal::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    filter: blur(75px);
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: -1;
+}
+
+#gesrNextPortal::before {
+    background: #A78BFA;
+    top: -120px;
+    left: -80px;
+}
+
+#gesrNextPortal::after {
+    background: #67E8F9;
+    bottom: -130px;
+    right: -80px;
+}
+
+.gesr-portal-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 35px;
+}
+
+/* PORTAL VISUAL */
+
+.gesr-portal-visual {
+    position: relative;
+    height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 900px;
+}
+
+.gesr-portal-glow {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        rgba(139, 92, 246, 0.35),
+        rgba(6, 182, 212, 0.30),
+        rgba(236, 117, 216, 0.25)
+    );
+    filter: blur(45px);
+    animation: portalGlowPulse 4s ease-in-out infinite alternate;
+}
+
+.gesr-portal-ring {
+    position: absolute;
+    width: 190px;
+    height: 275px;
+    border: 2px solid rgba(6, 182, 212, 0.75);
+    border-radius: 50%;
+    box-shadow:
+        0 0 15px rgba(6, 182, 212, 0.35),
+        inset 0 0 15px rgba(6, 182, 212, 0.18);
+}
+
+.portal-ring-one {
+    transform: rotateY(20deg);
+    animation: portalRingOne 7s linear infinite;
+}
+
+.portal-ring-two {
+    width: 215px;
+    height: 290px;
+    border-color: rgba(139, 92, 246, 0.7);
+    transform: rotateY(-25deg);
+    animation: portalRingTwo 9s linear infinite;
+}
+
+.portal-ring-three {
+    width: 170px;
+    height: 260px;
+    border-color: rgba(236, 117, 216, 0.55);
+    transform: rotateY(45deg);
+    animation: portalRingThree 6s linear infinite;
+}
+
+/* PORTAL DOOR */
+
+.gesr-portal-door {
+    position: relative;
+    width: 130px;
+    height: 215px;
+    border-radius: 75px 75px 15px 15px;
+    border: 3px solid rgba(255, 255, 255, 0.95);
+    background: linear-gradient(
+        180deg,
+        rgba(139, 92, 246, 0.30),
+        rgba(6, 182, 212, 0.20)
+    );
+    box-shadow:
+        0 0 15px rgba(6, 182, 212, 0.65),
+        0 0 35px rgba(139, 92, 246, 0.4),
+        inset 0 0 25px rgba(255, 255, 255, 0.5);
+    overflow: hidden;
+    z-index: 2;
+    animation: portalDoorFloat 4s ease-in-out infinite;
+}
+
+.gesr-portal-door-inner {
+    position: absolute;
+    inset: 10px;
+    border-radius: 65px 65px 10px 10px;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.75),
+        rgba(103, 232, 249, 0.28),
+        rgba(139, 92, 246, 0.45)
+    );
+    box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.65);
+}
+
+.gesr-portal-door-light {
+    position: absolute;
+    width: 45px;
+    height: 180%;
+    top: -40%;
+    left: 35%;
+    background: rgba(255, 255, 255, 0.45);
+    filter: blur(18px);
+    transform: rotate(25deg);
+    animation: portalLightSweep 4s ease-in-out infinite;
+}
+
+/* PORTAL ROBOT */
+
+.gesr-portal-bot {
+    position: absolute;
+    width: 100px;
+    height: 155px;
+    bottom: 28px;
+    right: 12px;
+    z-index: 4;
+    animation: portalBotFloat 3s ease-in-out infinite;
+}
+
+.portal-bot-head {
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    width: 62px;
+    height: 55px;
+    border-radius: 20px 20px 17px 17px;
+    background: linear-gradient(
+        145deg,
+        #F0FDFF,
+        #A5F3FC 50%,
+        #A78BFA
+    );
+    border: 2px solid white;
+    box-shadow:
+        0 0 18px rgba(6, 182, 212, 0.65),
+        inset -5px -5px 12px rgba(108, 43, 217, 0.2);
+}
+
+.portal-bot-antenna {
+    position: absolute;
+    top: 3px;
+    left: 49px;
+    width: 3px;
+    height: 20px;
+    background: #06B6D4;
+    z-index: 5;
+}
+
+.portal-bot-antenna span {
+    position: absolute;
+    top: -6px;
+    left: -4px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 12px #06B6D4;
+}
+
+.portal-bot-face {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 17px;
+}
+
+.portal-bot-face span {
+    width: 7px;
+    height: 9px;
+    border-radius: 50%;
+    background: #30204E;
+}
+
+.portal-bot-face i {
+    position: absolute;
+    top: 13px;
+    width: 13px;
+    height: 6px;
+    border-bottom: 2px solid #30204E;
+    border-radius: 50%;
+}
+
+.portal-bot-body {
+    position: absolute;
+    top: 76px;
+    left: 27px;
+    width: 49px;
+    height: 48px;
+    border-radius: 16px;
+    background: linear-gradient(
+        145deg,
+        #D9FBFF,
+        #8B5CF6
+    );
+    border: 2px solid white;
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
+}
+
+.portal-bot-heart {
+    position: absolute;
+    top: 15px;
+    left: 17px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 12px #06B6D4;
+}
+
+.portal-bot-arm {
+    position: absolute;
+    top: 80px;
+    width: 13px;
+    height: 33px;
+    border-radius: 10px;
+    background: linear-gradient(#A5F3FC, #8B5CF6);
+}
+
+.portal-bot-arm.left {
+    left: 15px;
+    transform: rotate(25deg);
+}
+
+.portal-bot-arm.right {
+    right: 8px;
+    transform: rotate(-25deg)
+}
+
+/* PORTAL STARS */
+
+.gesr-portal-stars span {
+    position: absolute;
+    color: #06B6D4;
+    font-size: 23px;
+    text-shadow: 0 0 12px #06B6D4;
+    animation: portalStarTwinkle 2s ease-in-out infinite alternate;
+}
+
+.gesr-portal-stars span:nth-child(1) {
+    top: 25px;
+    left: 22%;
+}
+
+.gesr-portal-stars span:nth-child(2) {
+    top: 80px;
+    right: 15%;
+    color: #EC75D8;
+    animation-delay: 0.5s;
+}
+
+.gesr-portal-stars span:nth-child(3) {
+    bottom: 35px;
+    left: 18%;
+    animation-delay: 1s;
+}
+
+.gesr-portal-stars span:nth-child(4) {
+    top: 45%;
+    right: 5%;
+    font-size: 30px;
+    animation-delay: 0.8s;
+}
+
+/* PORTAL TEXT */
+
+.gesr-portal-text {
+    text-align: right;
+}
+
+.gesr-portal-eyebrow {
+    display: inline-block;
+    color: #7C3AED;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+}
+
+.gesr-portal-text h2 {
+    color: #30204E;
+    font-size: clamp(25px, 3vw, 36px);
+    line-height: 1.6;
+    margin: 0 0 14px;
+}
+
+.gesr-portal-text h2 span {
+    display: block;
+    color: #7C3AED;
+    text-shadow: 0 0 18px rgba(139, 92, 246, 0.15);
+}
+
+.gesr-portal-text p {
+    color: #64748B;
+    font-size: 15px;
+    line-height: 2;
+    max-width: 480px;
+    margin: 0 0 25px;
+}
+
+.gesr-portal-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 15px 28px;
+    border: none;
+    border-radius: 50px;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    background: linear-gradient(120deg, #7C3AED, #06B6D4);
+    box-shadow:
+        0 8px 25px rgba(108, 43, 217, 0.25),
+        0 0 18px rgba(6, 182, 212, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gesr-portal-button:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 12px 30px rgba(108, 43, 217, 0.35),
+        0 0 25px rgba(6, 182, 212, 0.3);
+}
+
+.gesr-portal-button span {
+    font-size: 22px;
+    transition: transform 0.3s ease;
+}
+
+.gesr-portal-button:hover span {
+    transform: translateX(-5px);
+}
+
+.gesr-portal-caption {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 20px;
+    color: #8B5CF6;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.gesr-portal-caption span {
+    width: 25px;
+    height: 1px;
+    background: linear-gradient(90deg, #06B6D4, #8B5CF6);
+}
+
+/* ANIMATIONS */
+
+@keyframes portalGlowPulse {
+    from {
+        opacity: 0.6;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.12);
+    }
+}
+
+@keyframes portalRingOne {
+    from { transform: rotateY(20deg) rotateZ(0deg); }
+    to { transform: rotateY(20deg) rotateZ(360deg); }
+}
+
+@keyframes portalRingTwo {
+    from { transform: rotateY(-25deg) rotateZ(360deg); }
+    to { transform: rotateY(-25deg) rotateZ(0deg); }
+}
+
+@keyframes portalRingThree {
+    from { transform: rotateY(45deg) rotateZ(0deg); }
+    to { transform: rotateY(45deg) rotateZ(360deg); }
+}
+
+@keyframes portalDoorFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+@keyframes portalLightSweep {
+    0%, 100% { opacity: 0.2; transform: translateX(-20px) rotate(25deg); }
+    50% { opacity: 0.8; transform: translateX(25px) rotate(25deg); }
+}
+
+@keyframes portalBotFloat {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-10px) rotate(3deg); }
+}
+
+@keyframes portalStarTwinkle {
+    from { opacity: 0.4; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1.2); }
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+    #gesrNextPortal {
+        padding: 35px 18px 45px;
+    }
+
+    .gesr-portal-content {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .gesr-portal-visual {
+        height: 260px;
+        order: 1;
+    }
+
+    .gesr-portal-text {
+        order: 2;
+        text-align: center;
+    }
+
+    .gesr-portal-text h2 {
+        font-size: 25px;
+    }
+
+    .gesr-portal-text p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .gesr-portal-caption {
+        justify-content: center;
+    }
+
+    .gesr-portal-bot {
+        right: 5px;
+        transform: scale(0.82);
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .gesr-portal-glow,
+    .gesr-portal-ring,
+    .gesr-portal-door,
+    .gesr-portal-door-light,
+    .gesr-portal-bot,
+    .gesr-portal-stars span {
+        animation: none !important;
+    }
+
+    .gesr-portal-button {
+        transition: none;
+    }
+}
+/* =========================================
+   GESR CINEMATIC OPPORTUNITY COMMAND CENTER
+========================================= */
+
+.gesr-opportunity-stage {
+    position: relative;
+    width: 100%;
+    padding: 65px 20px 75px;
+    margin-top: 45px;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(108,43,217,.13), transparent 55%),
+        radial-gradient(ellipse at 15% 80%, rgba(6,182,212,.12), transparent 40%),
+        radial-gradient(ellipse at 90% 20%, rgba(236,72,153,.10), transparent 35%),
+        linear-gradient(145deg, #111329, #191735 55%, #101c30);
+    border-radius: 30px;
+    box-shadow:
+        0 25px 70px rgba(25,20,65,.20),
+        inset 0 0 50px rgba(6,182,212,.06);
+}
+
+.gesr-opportunity-stage::before,
+.gesr-opportunity-stage::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    border-radius: 50%;
+    filter: blur(2px);
+}
+
+.gesr-opportunity-stage::before {
+    width: 360px;
+    height: 360px;
+    top: -180px;
+    left: -100px;
+    border: 1px solid rgba(6,182,212,.18);
+    box-shadow: 0 0 50px rgba(6,182,212,.08);
+}
+
+.gesr-opportunity-stage::after {
+    width: 300px;
+    height: 300px;
+    bottom: -170px;
+    right: -80px;
+    border: 1px solid rgba(236,72,153,.20);
+    box-shadow: 0 0 50px rgba(236,72,153,.08);
+}
+
+#gesrOpportunityRadar {
+    position: relative;
+    width: 100%;
+    max-width: 1050px;
+    margin: auto;
+    z-index: 1;
+}
+
+.gesr-command-scene {
+    position: relative;
+    width: 100%;
+    color: #fff;
+    font-family: inherit;
+}
+
+.gesr-command-heading {
+    text-align: center;
+    margin-bottom: 45px;
+    position: relative;
+    z-index: 2;
+}
+
+.gesr-command-heading > span {
+    display: inline-block;
+    color: #55e5ed;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    padding: 9px 18px;
+    border: 1px solid rgba(85,229,237,.35);
+    border-radius: 30px;
+    background: rgba(6,182,212,.08);
+    box-shadow: 0 0 20px rgba(6,182,212,.10);
+}
+
+.gesr-command-heading h2 {
+    color: #fff;
+    font-size: clamp(23px, 4vw, 38px);
+    font-weight: 900;
+    margin: 20px 0 10px;
+    text-shadow: 0 0 25px rgba(6,182,212,.25);
+}
+
+.gesr-command-heading p {
+    color: #b8c5e2;
+    font-size: 15px;
+    margin: 0;
+}
+
+.gesr-command-world {
+    position: relative;
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 10px;
+    perspective: 1000px;
+}
+
+.gesr-command-screen {
+    position: relative;
+    width: min(720px, 82%);
+    min-height: 310px;
+    padding: 18px;
+    border-radius: 20px;
+    border: 1px solid rgba(100,225,255,.48);
+    background:
+        linear-gradient(145deg, rgba(31,44,78,.92), rgba(19,24,53,.94));
+    box-shadow:
+        0 0 25px rgba(6,182,212,.16),
+        0 0 70px rgba(108,43,217,.20),
+        inset 0 0 30px rgba(6,182,212,.07);
+    transform: rotateX(2deg);
+    z-index: 2;
+    animation: gesrScreenGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes gesrScreenGlow {
+    from {
+        box-shadow: 0 0 20px rgba(6,182,212,.13),
+                    0 0 45px rgba(108,43,217,.15),
+                    inset 0 0 25px rgba(6,182,212,.05);
+    }
+    to {
+        box-shadow: 0 0 35px rgba(6,182,212,.25),
+                    0 0 75px rgba(108,43,217,.25),
+                    inset 0 0 35px rgba(6,182,212,.10);
+    }
+}
+
+.gesr-screen-top,
+.gesr-screen-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: #81dce8;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.gesr-screen-top {
+    padding-bottom: 13px;
+    border-bottom: 1px solid rgba(129,220,232,.17);
+}
+
+.gesr-live-indicator {
+    color: #65f5bd;
+    animation: gesrLiveBlink 1.5s infinite;
+}
+
+@keyframes gesrLiveBlink {
+    50% { opacity: .35; }
+}
+
+.gesr-screen-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 25px;
+    padding: 25px 10px;
+}
+
+.gesr-main-radar {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    flex: 0 0 220px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid rgba(85,229,237,.35);
+    background:
+        radial-gradient(circle, rgba(6,182,212,.12), rgba(108,43,217,.07) 55%, transparent 70%);
+    box-shadow: 0 0 35px rgba(6,182,212,.13);
+}
+
+.gesr-main-radar-grid {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(rgba(85,229,237,.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(85,229,237,.12) 1px, transparent 1px);
+    background-size: 25% 25%;
+    border-radius: 50%;
+}
+
+.gesr-main-radar-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 1px solid rgba(85,229,237,.35);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.ring-one { width: 35%; height: 35%; }
+.ring-two { width: 65%; height: 65%; }
+.ring-three { width: 95%; height: 95%; }
+
+.gesr-main-radar-sweep {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    top: 0;
+    left: 50%;
+    transform-origin: bottom left;
+    background: linear-gradient(45deg, rgba(85,229,237,.32), transparent 75%);
+    clip-path: polygon(0 100%, 100% 0, 0 0);
+    animation: gesrRadarSweep 4s linear infinite;
+}
+
+@keyframes gesrRadarSweep {
+    to { transform: rotate(360deg); }
+}
+
+.gesr-main-radar-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    color: white;
+    font-size: 11px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #6c2bd9, #06b6d4);
+    box-shadow: 0 0 25px rgba(6,182,212,.65);
+}
+
+.gesr-target {
+    position: absolute;
+    color: #ff80c8;
+    font-size: 20px;
+    font-style: normal;
+    text-shadow: 0 0 12px #ff80c8;
+    animation: gesrTargetPulse 2s ease-in-out infinite alternate;
+}
+
+.target-one { top: 22%; left: 28%; }
+.target-two { top: 32%; right: 19%; animation-delay: .5s; }
+.target-three { bottom: 20%; left: 35%; animation-delay: 1s; }
+.target-four { bottom: 30%; right: 25%; animation-delay: 1.5s; }
+
+@keyframes gesrTargetPulse {
+    from { opacity: .4; transform: scale(.8); }
+    to { opacity: 1; transform: scale(1.25); }
+}
+
+.gesr-radar-data {
+    flex: 1;
+    min-width: 0;
+}
+
+.gesr-data-title {
+    color: #f4a4dc;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    margin-bottom: 13px;
+}
+
+.gesr-data-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,255,255,.07);
+    transition: .3s ease;
+}
+
+.gesr-data-item:hover {
+    transform: translateX(-5px);
+    background: rgba(6,182,212,.10);
+    border-color: rgba(85,229,237,.35);
+}
+
+.gesr-data-item > span {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(108,43,217,.22);
+    font-size: 17px;
+}
+
+.gesr-data-item b {
+    display: block;
+    color: #fff;
+    font-size: 12px;
+}
+
+.gesr-data-item small {
+    display: block;
+    color: #9eaccd;
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.gesr-screen-footer {
+    justify-content: center;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(129,220,232,.17);
+    color: #8aa5c9;
+    font-size: 9px;
+}
+
+.gesr-screen-footer span,
+.gesr-command-light {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #55e5ed;
+    box-shadow: 0 0 12px #55e5ed;
+}
+
+.gesr-command-robot {
+    position: absolute;
+    width: 125px;
+    height: 190px;
+    right: 1%;
+    bottom: 5px;
+    z-index: 4;
+    animation: gesrCommandRobotFloat 3s ease-in-out infinite;
+}
+
+@keyframes gesrCommandRobotFloat {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-12px) rotate(3deg); }
+}
+
+.gesr-command-robot-glow {
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    top: 20px;
+    left: -3px;
+    border-radius: 50%;
+    background: rgba(6,182,212,.22);
+    filter: blur(30px);
+}
+
+.gesr-command-robot-antenna {
+    position: absolute;
+    width: 3px;
+    height: 22px;
+    top: 0;
+    left: 61px;
+    background: #55e5ed;
+    box-shadow: 0 0 10px #55e5ed;
+}
+
+.gesr-command-robot-antenna span {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -6px;
+    left: -4px;
+    border-radius: 50%;
+    background: #ff80c8;
+    box-shadow: 0 0 15px #ff80c8;
+}
+
+.gesr-command-robot-head {
+    position: absolute;
+    top: 20px;
+    left: 22px;
+    width: 82px;
+    height: 65px;
+    border-radius: 25px 25px 20px 20px;
+    background: linear-gradient(145deg, #b9ffff, #6c2bd9 55%, #263b78);
+    border: 2px solid rgba(255,255,255,.7);
+    box-shadow: 0 0 20px rgba(6,182,212,.7), inset 0 0 15px rgba(255,255,255,.5);
+}
+
+.gesr-command-robot-face {
+    position: absolute;
+    inset: 12px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    border-radius: 14px;
+    background: #182449;
+}
+
+.gesr-command-robot-face span {
+    width: 9px;
+    height: 12px;
+    border-radius: 50%;
+    background: #65f5ff;
+    box-shadow: 0 0 10px #65f5ff;
+}
+
+.gesr-command-robot-face i {
+    position: absolute;
+    bottom: 7px;
+    width: 15px;
+    height: 5px;
+    border-bottom: 2px solid #ff80c8;
+    border-radius: 50%;
+}
+
+.gesr-command-robot-body {
+    position: absolute;
+    top: 91px;
+    left: 30px;
+    width: 66px;
+    height: 72px;
+    border-radius: 20px;
+    border: 2px solid rgba(255,255,255,.55);
+    background: linear-gradient(145deg, rgba(85,229,237,.75), rgba(108,43,217,.85));
+    box-shadow: 0 0 20px rgba(108,43,217,.5), inset 0 0 15px rgba(255,255,255,.35);
+}
+
+.gesr-command-robot-core {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    top: 22px;
+    left: 19px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 8px #fff, 0 0 20px #55e5ed, 0 0 35px #55e5ed;
+}
+
+.gesr-command-robot-arm {
+    position: absolute;
+    top: 102px;
+    width: 13px;
+    height: 42px;
+    border-radius: 20px;
+    background: linear-gradient(#55e5ed, #6c2bd9);
+    box-shadow: 0 0 10px rgba(85,229,237,.6);
+}
+
+.gesr-command-robot-arm.left {
+    left: 14px;
+    transform: rotate(20deg);
+}
+
+.gesr-command-robot-arm.right {
+    right: 10px;
+    transform: rotate(-25deg);
+}
+
+.gesr-command-robot-shadow {
+    position: absolute;
+    bottom: -3px;
+    left: 25px;
+    width: 78px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(6,182,212,.35);
+    filter: blur(7px);
+}
+
+.gesr-command-hologram {
+    position: absolute;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    border: 1px solid rgba(85,229,237,.45);
+    border-radius: 13px;
+    background: rgba(20,35,70,.72);
+    box-shadow: 0 0 20px rgba(6,182,212,.18);
+    font-size: 20px;
+    animation: gesrHologramFloat 4s ease-in-out infinite;
+}
+
+.hologram-one { top: 5%; left: 12%; }
+.hologram-two { top: 12%; right: 13%; animation-delay: .7s; }
+.hologram-three { bottom: 7%; left: 18%; animation-delay: 1.3s; }
+.hologram-four { bottom: 15%; right: 16%; color: #ff80c8; animation-delay: 2s; }
+
+@keyframes gesrHologramFloat {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-13px) rotate(5deg); }
+}
+
+.gesr-command-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 35px;
+    text-align: center;
+}
+
+.gesr-command-bottom p {
+    margin: 0;
+    color: #e2dcff;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+@media (max-width: 700px) {
+    .gesr-opportunity-stage {
+        padding: 45px 12px 50px;
+        border-radius: 22px;
+    }
+
+    .gesr-command-heading {
+        margin-bottom: 30px;
+    }
+
+    .gesr-command-world {
+        min-height: 570px;
+        align-items: flex-start;
+        padding-top: 15px;
+    }
+
+    .gesr-command-screen {
+        width: 100%;
+        min-height: auto;
+        padding: 13px;
+    }
+
+    .gesr-screen-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .gesr-main-radar {
+        width: 180px;
+        height: 180px;
+        flex-basis: 180px;
+    }
+
+    .gesr-radar-data {
+        width: 100%;
+    }
+
+    .gesr-data-item {
+        padding: 8px;
+    }
+
+    .gesr-command-robot {
+        width: 95px;
+        height: 145px;
+        right: 50%;
+        bottom: 0;
+        transform: translateX(50%) scale(.82);
+        transform-origin: bottom center;
+    }
+
+    .gesr-command-robot-antenna { left: 46px; }
+    .gesr-command-robot-head { left: 7px; }
+    .gesr-command-robot-body { left: 15px; }
+    .gesr-command-robot-arm.left { left: -1px; }
+    .gesr-command-robot-arm.right { right: -5px; }
+    .gesr-command-robot-shadow { left: 10px; }
+
+    .gesr-command-hologram {
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+    }
+
+    .hologram-one { top: 2%; left: 2%; }
+    .hologram-two { top: 4%; right: 2%; }
+    .hologram-three { bottom: 3%; left: 5%; }
+    .hologram-four { bottom: 5%; right: 5%; }
+
+    .gesr-command-bottom p {
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gesr-command-screen,
+    .gesr-command-robot,
+    .gesr-main-radar-sweep,
+    .gesr-target,
+    .gesr-command-hologram,
+    .gesr-live-indicator {
+        animation: none !important;
+    }
+}
+/* =====================================
+   GESR - WELCOME ROBOT
+===================================== */
+
+.gesr-opportunity-stage {
+    grid-column: span 1;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: visible;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.gesr-welcome-robot {
+    width: 100%;
+    height: 320px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateX(-200px);
+    pointer-events: none;
+}
+
+/* فقاعة الترحيب */
+
+.welcome-speech {
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 210px;
+    padding: 12px;
+    text-align: center;
+    border: 1px solid rgba(6,182,212,.4);
+    border-radius: 18px;
+    background: rgba(255,255,255,.75);
+    box-shadow: 0 0 22px rgba(6,182,212,.18);
+    backdrop-filter: blur(12px);
+    z-index: 10;
+    animation: welcome-speech-glow 3s ease-in-out infinite;
+}
+
+.welcome-speech span {
+    display: block;
+    color: #6C2BD9;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.welcome-speech small {
+    display: block;
+    margin-top: 5px;
+    color: #0891b2;
+    font-size: 11px;
+}
+
+/* جسم الروبوت */
+
+.welcome-robot {
+    position: absolute;
+    width: 150px;
+    height: 220px;
+    left: 50%;
+    bottom: 25px;
+    transform: translateX(-50%);
+    transform-origin: center bottom;
+    animation: welcome-bow 3.5s ease-in-out infinite;
+}
+
+/* الهوائي */
+
+.welcome-antenna {
+    position: absolute;
+    width: 3px;
+    height: 22px;
+    top: 0;
+    left: 74px;
+    background: #06B6D4;
+    box-shadow: 0 0 8px #06B6D4;
+}
+
+.welcome-antenna span {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    top: -7px;
+    left: -4px;
+    border-radius: 50%;
+    background: #ff9de6;
+    box-shadow: 0 0 12px #ff70cb;
+}
+
+/* الرأس */
+
+.welcome-head {
+    position: absolute;
+    width: 105px;
+    height: 85px;
+    top: 18px;
+    left: 22px;
+    border-radius: 35px 35px 30px 30px;
+    background: linear-gradient(145deg,#ffffff,#dffaff 65%,#b8b5ff);
+    border: 2px solid rgba(6,182,212,.7);
+    box-shadow:
+        inset 4px 4px 12px white,
+        0 0 15px rgba(6,182,212,.6),
+        0 0 30px rgba(108,43,217,.25);
+    z-index: 3;
+}
+
+.welcome-face {
+    position: absolute;
+    width: 72px;
+    height: 42px;
+    top: 20px;
+    left: 15px;
+    border-radius: 20px;
+    background: linear-gradient(135deg,#24245c,#46328d);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+}
+
+.welcome-eye {
+    width: 9px;
+    height: 12px;
+    border-radius: 50%;
+    background: #70f5ff;
+    box-shadow: 0 0 9px #06B6D4;
+}
+
+.welcome-smile {
+    position: absolute;
+    width: 17px;
+    height: 7px;
+    bottom: 5px;
+    left: 28px;
+    border-bottom: 2px solid #ff9de6;
+    border-radius: 50%;
+}
+
+/* الرقبة */
+
+.welcome-neck {
+    position: absolute;
+    width: 27px;
+    height: 18px;
+    top: 95px;
+    left: 61px;
+    background: #a5eaf4;
+    border-radius: 8px;
+}
+
+/* الجسم */
+
+.welcome-body {
+    position: absolute;
+    width: 90px;
+    height: 83px;
+    top: 105px;
+    left: 30px;
+    border-radius: 25px 25px 30px 30px;
+    background: linear-gradient(145deg,#ffffff,#c8f5fa 55%,#b6a4f7);
+    border: 2px solid rgba(108,43,217,.5);
+    box-shadow:
+        inset 5px 5px 14px white,
+        0 0 16px rgba(108,43,217,.35);
+    z-index: 2;
+}
+
+.welcome-core {
+    position: absolute;
+    width: 27px;
+    height: 27px;
+    top: 25px;
+    left: 29px;
+    border-radius: 50%;
+    background: radial-gradient(circle,#fff,#06B6D4 45%,#6C2BD9);
+    box-shadow: 0 0 15px #06B6D4;
+}
+
+/* الذراعان */
+
+.welcome-arm {
+    position: absolute;
+    width: 22px;
+    height: 65px;
+    top: 112px;
+    border-radius: 18px;
+    background: linear-gradient(180deg,#ffffff,#b6eefa,#a99af2);
+    border: 1px solid rgba(6,182,212,.7);
+    transform-origin: top center;
+    z-index: 1;
+}
+
+.welcome-arm-left {
+    left: 17px;
+    transform: rotate(22deg);
+}
+
+.welcome-arm-right {
+    right: 17px;
+    transform: rotate(-22deg);
+}
+
+/* الأرجل */
+
+.welcome-leg {
+    position: absolute;
+    width: 25px;
+    height: 42px;
+    top: 182px;
+    border-radius: 12px;
+    background: linear-gradient(180deg,#c8f5fa,#a99af2);
+    border: 1px solid rgba(108,43,217,.4);
+}
+
+.welcome-leg-left {
+    left: 48px;
+}
+
+.welcome-leg-right {
+    right: 48px;
+}
+
+/* الظل */
+
+.welcome-shadow {
+    position: absolute;
+    width: 125px;
+    height: 18px;
+    bottom: -2px;
+    left: 12px;
+    border-radius: 50%;
+    background: rgba(6,182,212,.2);
+    filter: blur(9px);
+}
+
+/* حركة الانحناء */
+
+@keyframes welcome-bow {
+    0%, 10%, 100% {
+        transform: translateX(-50%) rotate(0deg);
+    }
+
+    25%, 35% {
+        transform: translateX(-50%) rotate(8deg);
+    }
+
+    50% {
+        transform: translateX(-50%) rotate(0deg);
+    }
+
+    65%, 75% {
+        transform: translateX(-50%) rotate(-8deg);
+    }
+
+    90% {
+        transform: translateX(-50%) rotate(0deg);
+    }
+}
+
+@keyframes welcome-speech-glow {
+    0%, 100% {
+        box-shadow: 0 0 15px rgba(6,182,212,.15);
+    }
+
+    50% {
+        box-shadow: 0 0 28px rgba(108,43,217,.3);
+    }
+}
+
+/* الموبايل */
+
+@media (max-width: 750px) {
+    .gesr-opportunity-stage {
+        grid-column: 1 / -1;
+        min-height: 290px;
+    }
+
+    .gesr-welcome-robot {
+        height: 290px;
+        transform: translateX(-8px) scale(.9);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .welcome-robot,
+    .welcome-speech {
+        animation: none !important;
+    }
+}
+/* =====================================
+   GESR - WELCOME ROBOT HOLOGRAM PLATFORM
+===================================== */
+
+.welcome-platform {
+    position: absolute;
+    width: 165px;
+    height: 42px;
+    left: -7px;
+    bottom: -13px;
+    border-radius: 50%;
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(6,182,212,.25),
+            rgba(108,43,217,.18) 55%,
+            transparent 75%
+        );
+    border: 1px solid rgba(6,182,212,.55);
+    box-shadow:
+        0 0 12px rgba(6,182,212,.5),
+        inset 0 0 15px rgba(108,43,217,.25);
+    transform: perspective(100px) rotateX(12deg);
+    z-index: 0;
+}
+
+.platform-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    pointer-events: none;
+}
+
+.platform-ring-one {
+    width: 145px;
+    height: 32px;
+    left: 9px;
+    top: 3px;
+    border-top-color: #06B6D4;
+    border-bottom-color: rgba(6,182,212,.3);
+    filter: drop-shadow(0 0 5px #06B6D4);
+    animation: welcome-platform-spin 5s linear infinite;
+}
+
+.platform-ring-two {
+    width: 125px;
+    height: 24px;
+    left: 19px;
+    top: 7px;
+    border-left-color: #b18aff;
+    border-right-color: #ff9de6;
+    filter: drop-shadow(0 0 5px #8b5cf6);
+    animation: welcome-platform-spin 4s linear infinite reverse;
+}
+
+.platform-light {
+    position: absolute;
+    width: 75px;
+    height: 12px;
+    left: 45px;
+    top: 14px;
+    border-radius: 50%;
+    background: rgba(6,182,212,.4);
+    filter: blur(9px);
+    animation: welcome-platform-pulse 2s ease-in-out infinite;
+}
+
+@keyframes welcome-platform-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes welcome-platform-pulse {
+    0%, 100% {
+        opacity: .4;
+        transform: scaleX(.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scaleX(1.2);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .platform-ring-one,
+    .platform-ring-two,
+    .platform-light {
+        animation: none !important;
+    }
+}
